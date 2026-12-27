@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-12-27T00:13:30.192Z",
+ "generatedAt": "2026-12-27T01:00:52.597Z",
  "lists": {
   "daily": {
-   "fetchedAt": "2026-12-27T00:13:30.192Z",
+   "fetchedAt": "2026-12-27T01:00:52.597Z",
    "repos": [
     {
      "name": "Thysrael/Horizon",
      "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 19581,
+     "stars": 19618,
      "gained": 1276,
      "topics": [
       "aggregator",
@@ -28,7 +28,7 @@
      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 8028,
+     "stars": 8047,
      "gained": 512,
      "topics": [
       "agent-skills",
@@ -47,7 +47,7 @@
      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 172977,
+     "stars": 173010,
      "gained": 1299,
      "topics": [
       "ai-skills",
@@ -76,7 +76,7 @@
      "description": "Google's Operations Research tools:",
      "language": "C++",
      "languageColor": "#f34b7d",
-     "stars": 15304,
+     "stars": 15321,
      "gained": 207,
      "topics": [
       "combinatorial-optimization",
@@ -91,7 +91,7 @@
      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 12867,
+     "stars": 12915,
      "gained": 1380,
      "topics": []
     },
@@ -100,7 +100,7 @@
      "description": "",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 11014,
+     "stars": 11021,
      "gained": 253,
      "topics": []
     },
@@ -109,7 +109,7 @@
      "description": "The Open Standard for Generative UI",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 26779,
+     "stars": 26809,
      "gained": 938,
      "topics": [
       "ag-ui",
@@ -129,7 +129,7 @@
      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
      "language": "Go",
      "languageColor": "#00ADD8",
-     "stars": 61880,
+     "stars": 61896,
      "gained": 433,
      "topics": [
       "agent",
@@ -145,7 +145,7 @@
      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
      "language": "JavaScript",
      "languageColor": "#f1e05a",
-     "stars": 10773,
+     "stars": 10787,
      "gained": 740,
      "topics": []
     },
@@ -154,7 +154,7 @@
      "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 6472,
+     "stars": 6484,
      "gained": 906,
      "topics": [
       "agent-evaluation",
@@ -184,7 +184,7 @@
      "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 7268,
+     "stars": 7284,
      "gained": 71,
      "topics": [
       "agent-skill",
@@ -214,7 +214,7 @@
      "description": "An open source design system that's fully customizable and agent ready",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 37830,
+     "stars": 37839,
      "gained": 183,
      "topics": []
     },
@@ -223,7 +223,7 @@
      "description": "收录某些奇怪的视频。",
      "language": "JavaScript",
      "languageColor": "#f1e05a",
-     "stars": 6315,
+     "stars": 6326,
      "gained": 930,
      "topics": [
       "bilibili",
@@ -236,7 +236,7 @@
      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 86300,
+     "stars": 86327,
      "gained": 71,
      "topics": [
       "ai4science",
@@ -262,7 +262,7 @@
      "description": "Web UI for the pi coding agent",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 9297,
+     "stars": 9304,
      "gained": 157,
      "topics": []
     }
@@ -270,14 +270,14 @@
    "error": null
   },
   "weekly": {
-   "fetchedAt": "2026-12-27T00:13:30.192Z",
+   "fetchedAt": "2026-12-27T01:00:52.597Z",
    "repos": [
     {
      "name": "google/GNM",
      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 10176,
+     "stars": 10184,
      "gained": 7764,
      "topics": [
       "3dmm",
@@ -291,7 +291,7 @@
      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 13709,
+     "stars": 13733,
      "gained": 8807,
      "topics": [
       "agent-skills",
@@ -307,7 +307,7 @@
      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 12867,
+     "stars": 12915,
      "gained": 6164,
      "topics": []
     },
@@ -331,7 +331,7 @@
      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
      "language": "Rust",
      "languageColor": "#dea584",
-     "stars": 14666,
+     "stars": 14668,
      "gained": 3827,
      "topics": [
       "ai-notetaker",
@@ -354,7 +354,7 @@
      "description": "the LLM vulnerability scanner",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 13364,
+     "stars": 13366,
      "gained": 2811,
      "topics": [
       "ai",
@@ -369,7 +369,7 @@
      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 43960,
+     "stars": 43969,
      "gained": 3586,
      "topics": [
       "ai-agent",
@@ -389,7 +389,7 @@
      "description": "3,978+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 55216,
+     "stars": 55222,
      "gained": 3392,
      "topics": [
       "agent-skills",
@@ -419,7 +419,7 @@
      "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 19581,
+     "stars": 19618,
      "gained": 2691,
      "topics": [
       "aggregator",
@@ -438,7 +438,7 @@
      "description": "High performance self-hosted photo and video management solution.",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 124304,
+     "stars": 124309,
      "gained": 2331,
      "topics": [
       "backup-tool",
@@ -464,7 +464,7 @@
      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
      "language": "HTML",
      "languageColor": "#e34c26",
-     "stars": 76155,
+     "stars": 76160,
      "gained": 2180,
      "topics": [
       "agentic-ai",
@@ -494,7 +494,7 @@
      "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
      "language": "Rust",
      "languageColor": "#dea584",
-     "stars": 38664,
+     "stars": 38693,
      "gained": 11333,
      "topics": [
       "gpui",
@@ -511,7 +511,7 @@
      "description": "real time face swap and one-click video deepfake with only a single image",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 102453,
+     "stars": 102456,
      "gained": 2782,
      "topics": [
       "ai",
@@ -569,7 +569,7 @@
      "description": "UI motion agent, a library of 66+ crafted transitions, skills that fits your workflow.",
      "language": "HTML",
      "languageColor": "#e34c26",
-     "stars": 8178,
+     "stars": 8183,
      "gained": 1165,
      "topics": [
       "design",
@@ -586,14 +586,14 @@
    "error": null
   },
   "monthly": {
-   "fetchedAt": "2026-12-27T00:13:30.192Z",
+   "fetchedAt": "2026-12-27T01:00:52.597Z",
    "repos": [
     {
      "name": "BaaRai/ARTEX",
      "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
      "language": "Go",
      "languageColor": "#00ADD8",
-     "stars": 53852,
+     "stars": 53894,
      "gained": 32184,
      "topics": [
       "ai",
@@ -623,7 +623,7 @@
      "description": "Local inference engine optimized for NVIDIA Blackwell",
      "language": "C++",
      "languageColor": "#f34b7d",
-     "stars": 10249,
+     "stars": 10250,
      "gained": 8035,
      "topics": [
       "blackwell",
@@ -639,7 +639,7 @@
      "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 50011,
+     "stars": 50014,
      "gained": 6959,
      "topics": [
       "abliteration",
@@ -656,7 +656,7 @@
      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 27287,
+     "stars": 27291,
      "gained": 8146,
      "topics": [
       "agent",
@@ -686,7 +686,7 @@
      "description": "OpenAI Plugins",
      "language": "JavaScript",
      "languageColor": "#f1e05a",
-     "stars": 13264,
+     "stars": 13268,
      "gained": 4980,
      "topics": []
     },
@@ -695,7 +695,7 @@
      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 215231,
+     "stars": 215268,
      "gained": 76151,
      "topics": [
       "ade",
@@ -725,7 +725,7 @@
      "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
      "language": null,
      "languageColor": null,
-     "stars": 146796,
+     "stars": 146814,
      "gained": 17967,
      "topics": [
       "awesome-list",
@@ -744,7 +744,7 @@
      "description": "Skills for the Gemini API, SDK and model/agent interactions",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 8312,
+     "stars": 8315,
      "gained": 3548,
      "topics": [
       "gemini",
@@ -757,7 +757,7 @@
      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
      "language": "JavaScript",
      "languageColor": "#f1e05a",
-     "stars": 44675,
+     "stars": 44678,
      "gained": 10371,
      "topics": [
       "antigravity",
@@ -787,7 +787,7 @@
      "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
      "language": "HTML",
      "languageColor": "#e34c26",
-     "stars": 14188,
+     "stars": 14193,
      "gained": 5835,
      "topics": []
     },
@@ -796,7 +796,7 @@
      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 87860,
+     "stars": 87867,
      "gained": 12685,
      "topics": [
       "agent-skills",
@@ -826,7 +826,7 @@
      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
      "language": "Dart",
      "languageColor": "#00B4AB",
-     "stars": 79922,
+     "stars": 79962,
      "gained": 48794,
      "topics": [
       "ai-agent",
@@ -847,7 +847,7 @@
      "description": "Cursor plugin specification and official plugins",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 27951,
+     "stars": 27952,
      "gained": 8366,
      "topics": []
     },
@@ -856,7 +856,7 @@
      "description": "The Open Standard for Generative UI",
      "language": "TypeScript",
      "languageColor": "#3178c6",
-     "stars": 26779,
+     "stars": 26809,
      "gained": 10996,
      "topics": [
       "ag-ui",
@@ -876,7 +876,7 @@
      "description": "Solve business, design and code problems with the methods of well-known books. 67 agent skills, 14 of them guided projects, for Claude, ChatGPT, Codex, Gemini, Grok, Cursor, Copilot and other AI agents.",
      "language": "Shell",
      "languageColor": "#89e051",
-     "stars": 4127,
+     "stars": 4131,
      "gained": 1270,
      "topics": [
       "agent-plugins",
@@ -905,7 +905,7 @@
      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 41074,
+     "stars": 41083,
      "gained": 17677,
      "topics": [
       "ai-security",
@@ -931,7 +931,7 @@
      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 85347,
+     "stars": 85350,
      "gained": 5253,
      "topics": [
       "agent",
@@ -961,7 +961,7 @@
      "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 25262,
+     "stars": 25274,
      "gained": 8704,
      "topics": [
       "ai-agent",
@@ -991,7 +991,7 @@
      "description": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
      "language": "Python",
      "languageColor": "#3572A5",
-     "stars": 26364,
+     "stars": 26365,
      "gained": 2463,
      "topics": [
       "apple-silicon",
@@ -1007,7 +1007,7 @@
      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
      "language": "HTML",
      "languageColor": "#e34c26",
-     "stars": 76155,
+     "stars": 76160,
      "gained": 6823,
      "topics": [
       "agentic-ai",
@@ -1030,6 +1030,1747 @@
       "pakistan",
       "pakistani-developer",
       "vibe-coding"
+     ]
+    }
+   ],
+   "error": null
+  },
+  "top": {
+   "fetchedAt": "2026-12-27T01:00:52.597Z",
+   "repos": [
+    {
+     "name": "codecrafters-io/build-your-own-x",
+     "description": "Master programming by recreating your favorite technologies from scratch.",
+     "language": "Markdown",
+     "stars": 571270,
+     "topics": [
+      "awesome-list",
+      "free",
+      "programming",
+      "tutorial-code",
+      "tutorial-exercises",
+      "tutorials"
+     ]
+    },
+    {
+     "name": "sindresorhus/awesome",
+     "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
+     "language": null,
+     "stars": 559053,
+     "topics": [
+      "awesome",
+      "awesome-list",
+      "lists",
+      "resources",
+      "unicorns"
+     ]
+    },
+    {
+     "name": "morluto/rea",
+     "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+     "language": "TypeScript",
+     "stars": 511751,
+     "topics": [
+      "agent-skills",
+      "ai",
+      "android",
+      "blood",
+      "claude-code",
+      "cli",
+      "cpp",
+      "dsh-plugin",
+      "html",
+      "java",
+      "javascript",
+      "linux",
+      "mcp",
+      "nodejs",
+      "python",
+      "rea",
+      "react",
+      "rust",
+      "touhou",
+      "typescript"
+     ]
+    },
+    {
+     "name": "public-apis/public-apis",
+     "description": "A collective list of free APIs",
+     "language": "Python",
+     "stars": 506484,
+     "topics": [
+      "api",
+      "apis",
+      "dataset",
+      "development",
+      "free",
+      "list",
+      "lists",
+      "open-source",
+      "public",
+      "public-api",
+      "public-apis",
+      "resources",
+      "software"
+     ]
+    },
+    {
+     "name": "freeCodeCamp/freeCodeCamp",
+     "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
+     "language": "TypeScript",
+     "stars": 460609,
+     "topics": [
+      "careers",
+      "certification",
+      "community",
+      "curriculum",
+      "d3",
+      "education",
+      "freecodecamp",
+      "javascript",
+      "learn-to-code",
+      "math",
+      "nodejs",
+      "nonprofits",
+      "programming",
+      "react",
+      "teachers"
+     ]
+    },
+    {
+     "name": "EbookFoundation/free-programming-books",
+     "description": ":books: Freely available programming books",
+     "language": "Python",
+     "stars": 404396,
+     "topics": [
+      "books",
+      "education",
+      "hacktoberfest",
+      "list",
+      "resource"
+     ]
+    },
+    {
+     "name": "openclaw/openclaw",
+     "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+     "language": "TypeScript",
+     "stars": 396874,
+     "topics": [
+      "ai",
+      "assistant",
+      "crustacean",
+      "molty",
+      "openclaw",
+      "own-your-data",
+      "personal"
+     ]
+    },
+    {
+     "name": "donnemartin/system-design-primer",
+     "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
+     "language": "Python",
+     "stars": 381565,
+     "topics": [
+      "design",
+      "design-patterns",
+      "design-system",
+      "development",
+      "interview",
+      "interview-practice",
+      "interview-questions",
+      "programming",
+      "python",
+      "system",
+      "web",
+      "web-application",
+      "webapp"
+     ]
+    },
+    {
+     "name": "nilbuild/developer-roadmap",
+     "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
+     "language": "TypeScript",
+     "stars": 374621,
+     "topics": [
+      "angular-roadmap",
+      "backend-roadmap",
+      "blockchain-roadmap",
+      "computer-science",
+      "dba-roadmap",
+      "developer-roadmap",
+      "devops-roadmap",
+      "frontend-roadmap",
+      "go-roadmap",
+      "java-roadmap",
+      "javascript-roadmap",
+      "nodejs-roadmap",
+      "python-roadmap",
+      "qa-roadmap",
+      "react-roadmap",
+      "roadmap",
+      "software-architect-roadmap",
+      "vue-roadmap"
+     ]
+    },
+    {
+     "name": "jwasham/coding-interview-university",
+     "description": "A complete computer science study plan to become a software engineer.",
+     "language": null,
+     "stars": 366177,
+     "topics": [
+      "algorithm",
+      "algorithms",
+      "coding-interview",
+      "coding-interviews",
+      "computer-science",
+      "data-structures",
+      "interview",
+      "interview-prep",
+      "interview-preparation",
+      "programming-interviews",
+      "software-engineering",
+      "study-plan"
+     ]
+    },
+    {
+     "name": "mattpocock/skills",
+     "description": "Skills for Real Engineers. Straight from my .agents directory.",
+     "language": "Shell",
+     "stars": 358068,
+     "topics": []
+    },
+    {
+     "name": "awesome-selfhosted/awesome-selfhosted",
+     "description": "A list of Free Software network services and web applications which can be hosted on your own servers",
+     "language": null,
+     "stars": 350183,
+     "topics": [
+      "awesome",
+      "awesome-list",
+      "cloud",
+      "free-software",
+      "hosting",
+      "privacy",
+      "self-hosted",
+      "selfhosted"
+     ]
+    },
+    {
+     "name": "obra/superpowers",
+     "description": "An agentic skills framework & software development methodology that works.",
+     "language": "Shell",
+     "stars": 344141,
+     "topics": [
+      "ai",
+      "brainstorming",
+      "coding",
+      "obra",
+      "sdlc",
+      "skills",
+      "subagent-driven-development",
+      "superpowers"
+     ]
+    },
+    {
+     "name": "vinta/awesome-python",
+     "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+     "language": "Python",
+     "stars": 342676,
+     "topics": [
+      "awesome",
+      "awesome-list",
+      "python",
+      "python-frameworks",
+      "python-libraries",
+      "python-tools"
+     ]
+    },
+    {
+     "name": "affaan-m/ECC",
+     "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+     "language": "JavaScript",
+     "stars": 329767,
+     "topics": [
+      "ai-agents",
+      "anthropic",
+      "claude",
+      "claude-code",
+      "developer-tools",
+      "llm",
+      "mcp",
+      "productivity"
+     ]
+    },
+    {
+     "name": "deepseek-ai/deepseek-harness",
+     "description": "DeepSeek Harness: Everything is a Plugin.",
+     "language": "TypeScript",
+     "stars": 300739,
+     "topics": [
+      "ai-agents",
+      "cordis",
+      "dsh",
+      "dsh-plugin"
+     ]
+    },
+    {
+     "name": "practical-tutorials/project-based-learning",
+     "description": "Curated list of project-based tutorials",
+     "language": "Python",
+     "stars": 292388,
+     "topics": [
+      "beginner-project",
+      "cpp",
+      "golang",
+      "javascript",
+      "project",
+      "python",
+      "tutorial",
+      "webdevelopment"
+     ]
+    },
+    {
+     "name": "996icu/996.ICU",
+     "description": "Repo for counting stars and contributing. Press F to pay respect to glorious developers.",
+     "language": null,
+     "stars": 277187,
+     "topics": []
+    },
+    {
+     "name": "NousResearch/hermes-agent",
+     "description": "The agent that grows with you",
+     "language": "Python",
+     "stars": 276457,
+     "topics": [
+      "ai",
+      "ai-agent",
+      "ai-agents",
+      "anthropic",
+      "chatgpt",
+      "claude",
+      "claude-code",
+      "codex",
+      "hermes",
+      "hermes-agent",
+      "llm",
+      "nous-research",
+      "openai"
+     ]
+    },
+    {
+     "name": "trimstray/the-book-of-secret-knowledge",
+     "description": "A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.",
+     "language": null,
+     "stars": 269152,
+     "topics": [
+      "awesome",
+      "awesome-list",
+      "bsd",
+      "cheatsheets",
+      "devops",
+      "guidelines",
+      "hacking",
+      "hacks",
+      "howtos",
+      "linux",
+      "lists",
+      "manuals",
+      "one-liners",
+      "pentesters",
+      "resources",
+      "search-engines",
+      "security",
+      "security-researchers",
+      "sysops"
+     ]
+    },
+    {
+     "name": "torvalds/linux",
+     "description": "Linux kernel source tree",
+     "language": "C",
+     "stars": 258020,
+     "topics": []
+    },
+    {
+     "name": "react/react",
+     "description": "The library for web and native user interfaces.",
+     "language": "JavaScript",
+     "stars": 251655,
+     "topics": [
+      "declarative",
+      "frontend",
+      "javascript",
+      "library",
+      "react",
+      "ui"
+     ]
+    },
+    {
+     "name": "multica-ai/andrej-karpathy-skills",
+     "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+     "language": null,
+     "stars": 243323,
+     "topics": []
+    },
+    {
+     "name": "anomalyco/opencode",
+     "description": "The open source coding agent.",
+     "language": "Rust",
+     "stars": 236633,
+     "topics": []
+    },
+    {
+     "name": "TheAlgorithms/Python",
+     "description": "All Algorithms implemented in Python",
+     "language": "Python",
+     "stars": 227028,
+     "topics": [
+      "algorithm",
+      "algorithm-competitions",
+      "algorithms-implemented",
+      "algos",
+      "community-driven",
+      "education",
+      "hacktoberfest",
+      "interview",
+      "learn",
+      "practice",
+      "python",
+      "searches",
+      "sorting-algorithms",
+      "sorts"
+     ]
+    },
+    {
+     "name": "firecrawl/firecrawl",
+     "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+     "language": "TypeScript",
+     "stars": 224327,
+     "topics": [
+      "ai",
+      "ai-agents",
+      "ai-crawler",
+      "ai-scraping",
+      "ai-search",
+      "crawler",
+      "data-extraction",
+      "html-to-markdown",
+      "llm",
+      "markdown",
+      "scraper",
+      "scraping",
+      "web-crawler",
+      "web-data",
+      "web-data-extraction",
+      "web-scraper",
+      "web-scraping",
+      "web-search",
+      "webscraping"
+     ]
+    },
+    {
+     "name": "DietrichGebert/ponytail",
+     "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+     "language": "JavaScript",
+     "stars": 220099,
+     "topics": [
+      "agent-skills",
+      "ai-agents",
+      "claude",
+      "claude-code",
+      "claude-code-plugin",
+      "cursor-rules",
+      "developer-tools",
+      "llm",
+      "prompt-engineering",
+      "yagni"
+     ]
+    },
+    {
+     "name": "yt-dlp/yt-dlp",
+     "description": "A feature-rich command-line audio/video downloader",
+     "language": "Python",
+     "stars": 218640,
+     "topics": [
+      "cli",
+      "downloader",
+      "python",
+      "sponsorblock",
+      "youtube-dl",
+      "youtube-downloader",
+      "yt-dlp"
+     ]
+    },
+    {
+     "name": "n8n-io/n8n",
+     "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+     "language": "TypeScript",
+     "stars": 215672,
+     "topics": [
+      "ai",
+      "apis",
+      "automation",
+      "cli",
+      "data-flow",
+      "development",
+      "integration-framework",
+      "integrations",
+      "ipaas",
+      "low-code",
+      "low-code-platform",
+      "mcp",
+      "mcp-client",
+      "mcp-server",
+      "n8n",
+      "no-code",
+      "self-hosted",
+      "typescript",
+      "workflow",
+      "workflow-automation"
+     ]
+    },
+    {
+     "name": "stablyai/orca",
+     "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+     "language": "TypeScript",
+     "stars": 215268,
+     "topics": [
+      "ade",
+      "agent-ide",
+      "ai-agents",
+      "automation",
+      "bot",
+      "claude-code",
+      "codex",
+      "ghostty",
+      "grok-bot",
+      "hermes-agent",
+      "mobile-app",
+      "openclaw",
+      "opencode",
+      "orchestration",
+      "pi",
+      "runtime",
+      "swarm",
+      "terminal",
+      "worktrees",
+      "yc-backed"
+     ]
+    },
+    {
+     "name": "ossu/computer-science",
+     "description": "🎓 Path to a free self-taught education in Computer Science!",
+     "language": "HTML",
+     "stars": 214044,
+     "topics": [
+      "awesome-list",
+      "computer-science",
+      "courses",
+      "curriculum"
+     ]
+    },
+    {
+     "name": "anthropics/skills",
+     "description": "Public repository for Agent Skills",
+     "language": "Python",
+     "stars": 212546,
+     "topics": [
+      "agent-skills"
+     ]
+    },
+    {
+     "name": "DigitalPlatDev/FreeDomain",
+     "description": "Free domain registration and practical DNS learning resources for everyone.",
+     "language": "Markdown",
+     "stars": 212529,
+     "topics": [
+      "digitalplat",
+      "dns",
+      "dns-tutorial",
+      "documentation",
+      "domain",
+      "domain-platform",
+      "domain-registration",
+      "domainname",
+      "domains",
+      "education",
+      "free",
+      "free-domain",
+      "freedomain",
+      "internet-infrastructure",
+      "nameserver"
+     ]
+    },
+    {
+     "name": "vuejs/vue",
+     "description": "This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core",
+     "language": "TypeScript",
+     "stars": 210482,
+     "topics": [
+      "framework",
+      "frontend",
+      "javascript",
+      "vue"
+     ]
+    },
+    {
+     "name": "massgravel/Microsoft-Activation-Scripts",
+     "description": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.",
+     "language": "Batchfile",
+     "stars": 204660,
+     "topics": [
+      "activator",
+      "hwid",
+      "kms",
+      "kms38",
+      "massgrave",
+      "massgravel",
+      "microsoft",
+      "microsoft365",
+      "office",
+      "office365",
+      "ohook",
+      "powershell",
+      "tsforge",
+      "windows",
+      "windows-10",
+      "windows-11"
+     ]
+    },
+    {
+     "name": "microsoft/markitdown",
+     "description": "Python tool for converting files and office documents to Markdown.",
+     "language": "Python",
+     "stars": 204645,
+     "topics": [
+      "autogen",
+      "autogen-extension",
+      "langchain",
+      "markdown",
+      "microsoft-office",
+      "openai",
+      "pdf"
+     ]
+    },
+    {
+     "name": "avelino/awesome-go",
+     "description": "A curated list of awesome Go frameworks, libraries and software",
+     "language": "Go",
+     "stars": 202071,
+     "topics": [
+      "awesome",
+      "awesome-list",
+      "go",
+      "golang",
+      "golang-library",
+      "hacktoberfest"
+     ]
+    },
+    {
+     "name": "tensorflow/tensorflow",
+     "description": "An Open Source Machine Learning Framework for Everyone",
+     "language": "C++",
+     "stars": 200349,
+     "topics": [
+      "deep-learning",
+      "deep-neural-networks",
+      "distributed",
+      "machine-learning",
+      "ml",
+      "neural-network",
+      "python",
+      "tensorflow"
+     ]
+    },
+    {
+     "name": "521xueweihan/HelloGitHub",
+     "description": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
+     "language": "Python",
+     "stars": 198516,
+     "topics": [
+      "awesome",
+      "github",
+      "hellogithub",
+      "python"
+     ]
+    },
+    {
+     "name": "trekhleb/javascript-algorithms",
+     "description": "📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings",
+     "language": "JavaScript",
+     "stars": 196800,
+     "topics": [
+      "algorithm",
+      "algorithms",
+      "computer-science",
+      "data-structures",
+      "interview",
+      "interview-preparation",
+      "javascript",
+      "javascript-algorithms"
+     ]
+    },
+    {
+     "name": "microsoft/vscode",
+     "description": "Visual Studio Code",
+     "language": "TypeScript",
+     "stars": 194748,
+     "topics": [
+      "editor",
+      "electron",
+      "microsoft",
+      "typescript",
+      "visual-studio-code"
+     ]
+    },
+    {
+     "name": "ultraworkers/claw-code",
+     "description": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
+     "language": "Rust",
+     "stars": 194056,
+     "topics": []
+    },
+    {
+     "name": "ohmyzsh/ohmyzsh",
+     "description": "🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home.",
+     "language": "Shell",
+     "stars": 191691,
+     "topics": [
+      "cli",
+      "cli-app",
+      "oh-my-zsh",
+      "oh-my-zsh-plugin",
+      "oh-my-zsh-theme",
+      "ohmyzsh",
+      "plugin-framework",
+      "plugins",
+      "productivity",
+      "shell",
+      "terminal",
+      "theme",
+      "themes",
+      "zsh",
+      "zsh-configuration"
+     ]
+    },
+    {
+     "name": "ollama/ollama",
+     "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+     "language": "Go",
+     "stars": 191526,
+     "topics": [
+      "deepseek",
+      "gemma",
+      "glm",
+      "go",
+      "golang",
+      "gpt-oss",
+      "llama",
+      "llm",
+      "llms",
+      "minimax",
+      "mistral",
+      "muse",
+      "ollama",
+      "qwen"
+     ]
+    },
+    {
+     "name": "Significant-Gravitas/AutoGPT",
+     "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+     "language": "Python",
+     "stars": 188741,
+     "topics": [
+      "agentic-ai",
+      "agentic-workflow",
+      "agents",
+      "ai",
+      "ai-agent-builder",
+      "ai-agents",
+      "artificial-intelligence",
+      "automation",
+      "autonomous-agents",
+      "claude",
+      "gpt",
+      "llm",
+      "mcp",
+      "mcp-client",
+      "n8n-alternative",
+      "no-code",
+      "openai",
+      "python",
+      "self-hosted",
+      "workflow-automation"
+     ]
+    },
+    {
+     "name": "jackfrued/Python-100-Days",
+     "description": "Python - 100天从新手到大师",
+     "language": "Jupyter Notebook",
+     "stars": 188231,
+     "topics": []
+    },
+    {
+     "name": "CyC2018/CS-Notes",
+     "description": ":books: 技术面试必备基础知识、Leetcode、计算机操作系统、计算机网络、系统设计",
+     "language": "JavaScript",
+     "stars": 186751,
+     "topics": [
+      "algorithm",
+      "computer-science",
+      "cpp",
+      "interview",
+      "java",
+      "leetcode",
+      "python",
+      "system-design"
+     ]
+    },
+    {
+     "name": "getify/You-Dont-Know-JS",
+     "description": "A book series (2 published editions) on the JS language.",
+     "language": null,
+     "stars": 184841,
+     "topics": [
+      "async",
+      "book",
+      "book-series",
+      "closures",
+      "education",
+      "es2015",
+      "es6",
+      "javascript",
+      "learn-to-code",
+      "programming",
+      "prototypes",
+      "training-materials",
+      "training-providers"
+     ]
+    },
+    {
+     "name": "flutter/flutter",
+     "description": "Flutter makes it easy and fast to build beautiful apps for mobile and beyond",
+     "language": "Dart",
+     "stars": 181855,
+     "topics": [
+      "android",
+      "app-framework",
+      "cross-platform",
+      "dart",
+      "dart-platform",
+      "desktop",
+      "flutter",
+      "flutter-package",
+      "fuchsia",
+      "ios",
+      "linux-desktop",
+      "macos",
+      "material-design",
+      "mobile",
+      "mobile-development",
+      "skia",
+      "web",
+      "web-framework",
+      "windows"
+     ]
+    },
+    {
+     "name": "f/prompts.chat",
+     "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+     "language": "MDX",
+     "stars": 181617,
+     "topics": [
+      "ai",
+      "artificial-intelligence",
+      "awesome-list",
+      "chatgpt",
+      "chatgpt-prompts",
+      "claude",
+      "gemini",
+      "gpt",
+      "gpt-4",
+      "llm",
+      "machine-learning",
+      "nextjs",
+      "open-source",
+      "openai",
+      "prompt-engineering",
+      "prompts",
+      "prompts-chat",
+      "typescript"
+     ]
+    },
+    {
+     "name": "msitarzewski/agency-agents",
+     "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+     "language": "Shell",
+     "stars": 178235,
+     "topics": []
+    },
+    {
+     "name": "github/gitignore",
+     "description": "A collection of useful .gitignore templates",
+     "language": null,
+     "stars": 176895,
+     "topics": [
+      "git",
+      "gitignore"
+     ]
+    },
+    {
+     "name": "twbs/bootstrap",
+     "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+     "language": "JavaScript",
+     "stars": 175683,
+     "topics": [
+      "bootstrap",
+      "css",
+      "css-framework",
+      "html",
+      "javascript",
+      "sass",
+      "scss"
+     ]
+    },
+    {
+     "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+     "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+     "language": "Python",
+     "stars": 173010,
+     "topics": [
+      "ai-skills",
+      "antigravity",
+      "claude",
+      "claude-code",
+      "codex",
+      "command-line",
+      "copilot",
+      "cursor-ai",
+      "html5",
+      "kiro",
+      "landing-page",
+      "mobile-ui",
+      "qoder",
+      "react",
+      "tailwindcss",
+      "trae",
+      "ui-design",
+      "uikit",
+      "windsurf-ai"
+     ]
+    },
+    {
+     "name": "huggingface/transformers",
+     "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+     "language": "Python",
+     "stars": 170364,
+     "topics": [
+      "audio",
+      "deep-learning",
+      "deepseek",
+      "gemma",
+      "glm",
+      "hacktoberfest",
+      "llm",
+      "machine-learning",
+      "model-hub",
+      "natural-language-processing",
+      "nlp",
+      "pretrained-models",
+      "python",
+      "pytorch",
+      "pytorch-transformers",
+      "qwen",
+      "speech-recognition",
+      "transformer",
+      "vlm"
+     ]
+    },
+    {
+     "name": "clash-verge-rev/clash-verge-rev",
+     "description": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
+     "language": "Rust",
+     "stars": 167847,
+     "topics": [
+      "clash",
+      "clash-meta",
+      "clash-verge",
+      "linux",
+      "mac",
+      "mihomo",
+      "tauri-app",
+      "windows"
+     ]
+    },
+    {
+     "name": "AUTOMATIC1111/stable-diffusion-webui",
+     "description": "Stable Diffusion web UI",
+     "language": "Python",
+     "stars": 165523,
+     "topics": [
+      "ai",
+      "ai-art",
+      "deep-learning",
+      "diffusion",
+      "gradio",
+      "image-generation",
+      "image2image",
+      "img2img",
+      "pytorch",
+      "stable-diffusion",
+      "text2image",
+      "torch",
+      "txt2img",
+      "unstable",
+      "upscaling",
+      "web"
+     ]
+    },
+    {
+     "name": "Graphify-Labs/graphify",
+     "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+     "language": "Python",
+     "stars": 165279,
+     "topics": [
+      "ai-agents",
+      "antigravity",
+      "ast",
+      "claude-code",
+      "code-analysis",
+      "code-search",
+      "codex",
+      "cursor",
+      "developer-tools",
+      "gemini",
+      "graphify",
+      "graphrag",
+      "knowledge-graph",
+      "leiden",
+      "llm",
+      "mcp",
+      "openclaw",
+      "rag",
+      "skills",
+      "tree-sitter"
+     ]
+    },
+    {
+     "name": "farion1231/cc-switch",
+     "description": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+     "language": "Rust",
+     "stars": 164254,
+     "topics": [
+      "ai-tools",
+      "claude-code",
+      "codex",
+      "deepseek-harness",
+      "desktop-app",
+      "grok",
+      "grokbuild",
+      "hermes",
+      "kimi-code",
+      "mcp",
+      "open-source",
+      "opencode",
+      "pi",
+      "provider-management",
+      "rust",
+      "skills",
+      "skills-management",
+      "tauri",
+      "wsl-support"
+     ]
+    },
+    {
+     "name": "langgenius/dify",
+     "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+     "language": "Python",
+     "stars": 163770,
+     "topics": [
+      "agent",
+      "agentic-ai",
+      "agentic-framework",
+      "agentic-workflow",
+      "ai",
+      "automation",
+      "claude",
+      "deepseek",
+      "genai",
+      "gpt",
+      "llm",
+      "low-code",
+      "mcp",
+      "no-code",
+      "openai",
+      "python",
+      "skills",
+      "workflow"
+     ]
+    },
+    {
+     "name": "jlevy/the-art-of-command-line",
+     "description": "Master the command line, in one page",
+     "language": null,
+     "stars": 163005,
+     "topics": [
+      "bash",
+      "documentation",
+      "linux",
+      "macos",
+      "unix",
+      "windows"
+     ]
+    },
+    {
+     "name": "open-webui/open-webui",
+     "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+     "language": "Svelte",
+     "stars": 162191,
+     "topics": [
+      "ai",
+      "llm",
+      "llm-ui",
+      "llm-webui",
+      "llms",
+      "mcp",
+      "ollama",
+      "ollama-webui",
+      "open-webui",
+      "openai",
+      "openapi",
+      "rag",
+      "self-hosted",
+      "ui",
+      "webui"
+     ]
+    },
+    {
+     "name": "anthropics/claude-code",
+     "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
+     "language": "TypeScript",
+     "stars": 160582,
+     "topics": []
+    },
+    {
+     "name": "Snailclimb/JavaGuide",
+     "description": "从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。",
+     "language": "JavaScript",
+     "stars": 159994,
+     "topics": [
+      "agent",
+      "ai",
+      "context-engineering",
+      "deepseek",
+      "interview",
+      "java",
+      "mcp",
+      "mysql",
+      "redis",
+      "redisson",
+      "skills",
+      "springai",
+      "system-design"
+     ]
+    },
+    {
+     "name": "Genymobile/scrcpy",
+     "description": "Display and control your Android device",
+     "language": "C",
+     "stars": 159273,
+     "topics": [
+      "android",
+      "c",
+      "camera",
+      "ffmpeg",
+      "libav",
+      "mirroring",
+      "recording",
+      "screen",
+      "sdl3",
+      "virtualdisplay"
+     ]
+    },
+    {
+     "name": "langflow-ai/langflow",
+     "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
+     "language": "Python",
+     "stars": 157535,
+     "topics": [
+      "agents",
+      "chatgpt",
+      "generative-ai",
+      "large-language-models",
+      "multiagent",
+      "react-flow"
+     ]
+    },
+    {
+     "name": "github/spec-kit",
+     "description": "💫 Toolkit to help you get started with SDD or any other process!",
+     "language": "Python",
+     "stars": 157097,
+     "topics": [
+      "ai",
+      "copilot",
+      "development",
+      "engineering",
+      "prd",
+      "spec",
+      "spec-driven"
+     ]
+    },
+    {
+     "name": "Comfy-Org/ComfyUI",
+     "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+     "language": "Python",
+     "stars": 153211,
+     "topics": [
+      "ai",
+      "comfy",
+      "comfyui",
+      "python",
+      "pytorch",
+      "stable-diffusion"
+     ]
+    },
+    {
+     "name": "langchain-ai/langchain",
+     "description": "The agent engineering platform.",
+     "language": "Python",
+     "stars": 151224,
+     "topics": [
+      "agents",
+      "ai",
+      "ai-agents",
+      "anthropic",
+      "chatgpt",
+      "deepagents",
+      "enterprise",
+      "framework",
+      "gemini",
+      "generative-ai",
+      "langchain",
+      "langgraph",
+      "llm",
+      "multiagent",
+      "open-source",
+      "openai",
+      "pydantic",
+      "python",
+      "rag",
+      "typescript"
+     ]
+    },
+    {
+     "name": "harry0703/MoneyPrinterTurbo",
+     "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+     "language": "Python",
+     "stars": 150952,
+     "topics": [
+      "ai-video-generator",
+      "content-creation",
+      "ffmpeg",
+      "instagram-reels",
+      "llm",
+      "python",
+      "short-video",
+      "subtitles",
+      "text-to-speech",
+      "tiktok",
+      "video-automation",
+      "video-workflow",
+      "workflow-automation",
+      "youtube-shorts"
+     ]
+    },
+    {
+     "name": "Shubhamsaboo/awesome-llm-apps",
+     "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+     "language": "Python",
+     "stars": 149512,
+     "topics": [
+      "agents",
+      "llms",
+      "python",
+      "rag"
+     ]
+    },
+    {
+     "name": "airbnb/javascript",
+     "description": "JavaScript Style Guide",
+     "language": "JavaScript",
+     "stars": 148033,
+     "topics": [
+      "arrow-functions",
+      "es2015",
+      "es2016",
+      "es2017",
+      "es2018",
+      "es6",
+      "eslint",
+      "javascript",
+      "linting",
+      "naming-conventions",
+      "style-guide",
+      "style-linter",
+      "styleguide",
+      "tc39"
+     ]
+    },
+    {
+     "name": "iptv-org/iptv",
+     "description": "Collection of publicly available IPTV channels from all over the world",
+     "language": "TypeScript",
+     "stars": 147676,
+     "topics": [
+      "iptv",
+      "m3u",
+      "playlist",
+      "streams",
+      "tv"
+     ]
+    },
+    {
+     "name": "VoltAgent/awesome-design-md",
+     "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+     "language": null,
+     "stars": 146814,
+     "topics": [
+      "awesome-list",
+      "design-md",
+      "design-system",
+      "design-tokens",
+      "figma",
+      "landing-page",
+      "vibe-coding",
+      "vibe-design",
+      "vibecoding"
+     ]
+    },
+    {
+     "name": "ripienaar/free-for-dev",
+     "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev",
+     "language": "HTML",
+     "stars": 146558,
+     "topics": [
+      "awesome-list",
+      "free-for-developers"
+     ]
+    },
+    {
+     "name": "garrytan/gstack",
+     "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+     "language": "TypeScript",
+     "stars": 145946,
+     "topics": [
+      "agent-skills",
+      "ai-agents",
+      "claude-code",
+      "code-review",
+      "codex"
+     ]
+    },
+    {
+     "name": "x1xhlol/system-prompts-and-models-of-ai-tools",
+     "description": "FULL Augment Code, Claude Code, Cluely, CodeBuddy, Comet, Cursor, Devin AI, Junie, Kiro, Leap.new, Lovable, Manus, NotionAI, Orchids.app, Perplexity, Poke, Qoder, Replit, Same.dev, Trae, Traycer AI, VSCode Agent, Warp.dev, Windsurf, Xcode, Z.ai Code, Dia & v0. (And other Open Sourced) System Prompts, Internal Tools & AI Models",
+     "language": null,
+     "stars": 145285,
+     "topics": [
+      "ai",
+      "bolt",
+      "cluely",
+      "copilot",
+      "cursor",
+      "cursorai",
+      "devin",
+      "github-copilot",
+      "lovable",
+      "open-source",
+      "perplexity",
+      "replit",
+      "system-prompts",
+      "trae",
+      "trae-ai",
+      "trae-ide",
+      "v0",
+      "vscode",
+      "windsurf",
+      "windsurf-ai"
+     ]
+    },
+    {
+     "name": "yangshun/tech-interview-handbook",
+     "description": "Curated coding interview preparation materials for busy software engineers",
+     "language": "TypeScript",
+     "stars": 144147,
+     "topics": [
+      "algorithm",
+      "algorithm-interview",
+      "algorithm-interview-questions",
+      "algorithms",
+      "behavioral-interviews",
+      "coding-interviews",
+      "interview-practice",
+      "interview-preparation",
+      "interview-questions",
+      "system-design"
+     ]
+    },
+    {
+     "name": "vercel/next.js",
+     "description": "The React Framework",
+     "language": "JavaScript",
+     "stars": 144099,
+     "topics": [
+      "blog",
+      "browser",
+      "compiler",
+      "components",
+      "hybrid",
+      "nextjs",
+      "node",
+      "react",
+      "server-rendering",
+      "ssg",
+      "static",
+      "static-site-generator",
+      "universal",
+      "vercel"
+     ]
+    },
+    {
+     "name": "microsoft/PowerToys",
+     "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
+     "language": "C",
+     "stars": 143056,
+     "topics": [
+      "advanced-paste",
+      "color-picker",
+      "command-palette",
+      "desktop",
+      "fancyzones",
+      "keyboard-manager",
+      "microsoft-powertoys",
+      "powerrename",
+      "powertoys",
+      "windows",
+      "windows-10",
+      "windows-11"
+     ]
+    },
+    {
+     "name": "ytdl-org/youtube-dl",
+     "description": "Command-line program to download videos from YouTube.com and other video sites",
+     "language": "Python",
+     "stars": 141879,
+     "topics": []
+    },
+    {
+     "name": "ggml-org/llama.cpp",
+     "description": "LLM inference in C/C++",
+     "language": "C++",
+     "stars": 140858,
+     "topics": [
+      "ggml"
+     ]
+    },
+    {
+     "name": "openai/codex",
+     "description": "Coding agent that runs in your terminal",
+     "language": "Rust",
+     "stars": 140156,
+     "topics": []
+    },
+    {
+     "name": "golang/go",
+     "description": "The Go programming language",
+     "language": "Go",
+     "stars": 138625,
+     "topics": [
+      "go",
+      "golang",
+      "language",
+      "programming-language"
+     ]
+    },
+    {
+     "name": "excalidraw/excalidraw",
+     "description": "Virtual whiteboard for sketching hand-drawn like diagrams",
+     "language": "TypeScript",
+     "stars": 138140,
+     "topics": [
+      "canvas",
+      "collaboration",
+      "diagrams",
+      "drawing",
+      "hacktoberfest",
+      "productivity",
+      "whiteboard"
+     ]
+    },
+    {
+     "name": "rustdesk/rustdesk",
+     "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+     "language": "Rust",
+     "stars": 137768,
+     "topics": [
+      "android",
+      "anydesk",
+      "dart",
+      "flatpak",
+      "flutter",
+      "flutter-apps",
+      "ios",
+      "linux",
+      "macos",
+      "p2p",
+      "rdp",
+      "remote-control",
+      "remote-desktop",
+      "rust",
+      "rust-lang",
+      "teamviewer",
+      "vnc",
+      "wayland",
+      "windows"
+     ]
+    },
+    {
+     "name": "labuladong/fucking-algorithm",
+     "description": "Crack LeetCode, not only how, but also why. ",
+     "language": "Markdown",
+     "stars": 136170,
+     "topics": [
+      "algorithms",
+      "computer-science",
+      "data-structures",
+      "dynamic-programming",
+      "dynamic-programming-algorithm",
+      "interview-questions",
+      "kmp",
+      "leetcode"
+     ]
+    },
+    {
+     "name": "debpalash/VoiceStudio",
+     "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+     "language": "Python",
+     "stars": 136093,
+     "topics": [
+      "ai",
+      "audiobook",
+      "cuda",
+      "dubbing",
+      "elevenlabs-alternative",
+      "huggingface",
+      "local-first",
+      "mlx",
+      "omnivoice-studio",
+      "speech-to-text",
+      "text-to-speech",
+      "transcription",
+      "translate",
+      "tts",
+      "voice-ai",
+      "voice-cloning",
+      "voice-generation",
+      "voicestudio",
+      "workflow"
+     ]
+    },
+    {
+     "name": "Leonxlnx/taste-skill",
+     "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+     "language": "JavaScript",
+     "stars": 133902,
+     "topics": [
+      "agent-skills",
+      "ai-agents",
+      "anti-slop",
+      "claude-code",
+      "codex",
+      "cursor",
+      "design-system",
+      "frontend",
+      "landing-page",
+      "ui-design",
+      "web-design"
+     ]
+    },
+    {
+     "name": "krahets/hello-algo",
+     "description": "《Hello 算法》：动画图解、一键运行的数据结构与算法教程。支持简中、繁中、English、日本語，提供 Python, Java, C++, C, C#, JS, Go, Swift, Rust, Ruby, Kotlin, TS, Dart 等代码实现",
+     "language": "Python",
+     "stars": 133614,
+     "topics": [
+      "algo",
+      "algorithm",
+      "algorithms",
+      "book",
+      "data-structure",
+      "data-structures",
+      "data-structures-and-algorithms",
+      "dsa",
+      "education",
+      "leetcode",
+      "programming"
+     ]
+    },
+    {
+     "name": "shadcn-ui/ui",
+     "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+     "language": "TypeScript",
+     "stars": 131703,
+     "topics": [
+      "ai",
+      "base-ui",
+      "components",
+      "gen-ui",
+      "generative-ai",
+      "generative-ui",
+      "laravel",
+      "nextjs",
+      "radix-ui",
+      "react",
+      "react-aria",
+      "react-aria-components",
+      "shadcn",
+      "tailwindcss",
+      "tanstack",
+      "ui",
+      "vite"
+     ]
+    },
+    {
+     "name": "pbakaus/impeccable",
+     "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+     "language": "Rust",
+     "stars": 131299,
+     "topics": [
+      "agent-skills",
+      "ai",
+      "anti-slop",
+      "design",
+      "slop"
+     ]
+    },
+    {
+     "name": "Chalarangelo/30-seconds-of-code",
+     "description": "Coding articles to level up your development skills",
+     "language": "JavaScript",
+     "stars": 129876,
+     "topics": [
+      "astro",
+      "awesome-list",
+      "css",
+      "education",
+      "es6-javascript",
+      "git",
+      "html",
+      "javascript",
+      "learn-to-code",
+      "learning-resources",
+      "nodejs",
+      "programming",
+      "snippets"
+     ]
+    },
+    {
+     "name": "earendil-works/pi",
+     "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+     "language": "TypeScript",
+     "stars": 129842,
+     "topics": []
+    },
+    {
+     "name": "Hack-with-Github/Awesome-Hacking",
+     "description": "A collection of various awesome lists for hackers, pentesters and security researchers",
+     "language": null,
+     "stars": 129282,
+     "topics": [
+      "android",
+      "awesome",
+      "bug-bounty",
+      "fuzzing",
+      "hacking",
+      "penetration-testing",
+      "pentesting-windows",
+      "reverse-engineering",
+      "security"
+     ]
+    },
+    {
+     "name": "JuliusBrussee/caveman",
+     "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+     "language": "Go",
+     "stars": 128897,
+     "topics": [
+      "ai",
+      "anthropic",
+      "caveman",
+      "claude",
+      "claude-code",
+      "llm",
+      "meme",
+      "prompt-engineering",
+      "skill",
+      "tokens"
+     ]
+    },
+    {
+     "name": "kubernetes/kubernetes",
+     "description": "Production-Grade Container Scheduling and Management",
+     "language": "Go",
+     "stars": 127922,
+     "topics": [
+      "cncf",
+      "containers",
+      "go",
+      "kubernetes"
+     ]
+    },
+    {
+     "name": "TauricResearch/TradingAgents",
+     "description": "TradingAgents: Towards Agentic Finance Research",
+     "language": "TypeScript",
+     "stars": 127478,
+     "topics": [
+      "agent",
+      "finance",
+      "investment",
+      "llm",
+      "multiagent",
+      "trading"
+     ]
+    },
+    {
+     "name": "react/react-native",
+     "description": "A framework for building native applications using React",
+     "language": "C++",
+     "stars": 127246,
+     "topics": [
+      "android",
+      "app-framework",
+      "cross-platform",
+      "ios",
+      "mobile",
+      "mobile-development",
+      "react",
+      "react-native"
+     ]
+    },
+    {
+     "name": "addyosmani/agent-skills",
+     "description": "Production-grade engineering skills for AI coding agents.",
+     "language": "JavaScript",
+     "stars": 126894,
+     "topics": [
+      "agent-skills",
+      "antigravity",
+      "claude-code",
+      "codex",
+      "cursor",
+      "skills"
      ]
     }
    ],
