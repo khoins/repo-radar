@@ -1,12 +1,11 @@
+import { landingDelay, reposQuery, watchCounts } from './counts.js';
 import { livePool, newStars } from './model.js';
 
-const POLL_MS = 10_000;
 const RACE_ROWS = 10;
 const $ = (s) => document.querySelector(s);
 const canvas = $('#sky canvas');
 const ctx = canvas.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const dark = matchMedia('(prefers-color-scheme: dark)');
 const short = (name) => name.split('/')[1];
 const link = (name) => `https://github.com/${name}`;
 
@@ -18,11 +17,11 @@ const seen = new Map();   // highest star count per repo
 const gained = new Map(); // stars landed this session
 const rows = new Map();   // race list items
 let total = 0;
-let running = false, timer, frame, controller;
+let running = false, frame, stopWatching;
 let W = 0, H = 0, hover = null, colors = {}, font = '';
 
 function readColors() {
-  const css = getComputedStyle(document.documentElement);
+  const css = getComputedStyle(canvas);
   for (const c of ['bubble', 'bubble-edge', 'ink', 'star', 'star-ink']) colors[c] = css.getPropertyValue(`--${c}`).trim();
   font = getComputedStyle(document.body).fontFamily;
 }
@@ -210,37 +209,14 @@ function renderRace() {
   $('#race-empty').hidden = top.length > 0;
 }
 
-async function poll() {
-  const started = Date.now();
-  let wait = POLL_MS;
-  controller = new AbortController();
-  const { signal } = controller;
-  try {
-    const q = bubbles.map((b) => `repo:${b.name}`).join(' ');
-    const res = await fetch(`https://api.github.com/search/repositories?per_page=100&q=${encodeURIComponent(q)}`,
-      { signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)]), cache: 'no-store' });
-    if (res.status === 403 || res.status === 429) {
-      const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000 - Date.now();
-      wait = Math.min(Math.max(Number(res.headers.get('retry-after')) * 1000, reset || 0, 15_000), 5 * 60_000);
-      throw new Error(`GitHub asked us to slow down. Trying again in ${Math.round(wait / 1000)} seconds.`);
-    }
-    if (!res.ok) throw new Error(`GitHub returned an error (${res.status}). Trying again soon.`);
-    const { items } = await res.json();
-    if (signal.aborted) return;
-    const byName = new Map(bubbles.map((b) => [b.name.toLowerCase(), b]));
-    const now = performance.now();
-    for (const { name, delta } of newStars(seen, items.map((i) => [i.full_name.toLowerCase(), i.stargazers_count]))) {
-      const b = byName.get(name);
-      if (!b) continue;
-      // Spread arrivals over the gap until the next check, so the sky is not all-or-nothing.
-      for (let i = 0; i < delta; i++) queue.push({ b, at: now + Math.random() * POLL_MS });
-    }
-    $('#live-status').textContent = `Watching ${items.length} trending repos`;
-  } catch (e) {
-    if (signal.aborted) return;
-    $('#live-status').textContent = e.message.startsWith('GitHub') ? e.message : 'Could not reach GitHub. Trying again soon.';
+function onCounts(counts) {
+  const byName = new Map(bubbles.map((b) => [b.name.toLowerCase(), b]));
+  const now = performance.now();
+  for (const { name, delta } of newStars(seen, counts)) {
+    const b = byName.get(name);
+    if (b) for (let i = 0; i < delta; i++) queue.push({ b, at: now + landingDelay() });
   }
-  if (running) timer = setTimeout(poll, Math.max(1000, wait - (Date.now() - started)));
+  $('#live-status').textContent = `Watching ${counts.length} trending repos`;
 }
 
 function resume() {
@@ -249,14 +225,13 @@ function resume() {
   readColors();
   resize();
   frame = requestAnimationFrame(tick);
-  poll();
+  stopWatching = watchCounts(reposQuery(bubbles.map((b) => b.name)), onCounts, (m) => { $('#live-status').textContent = m; });
 }
 
 function pause() {
   running = false;
-  clearTimeout(timer);
   cancelAnimationFrame(frame);
-  controller?.abort();
+  stopWatching?.();
 }
 
 let active = false;
@@ -284,7 +259,6 @@ export function stopLive() {
 
 document.addEventListener('visibilitychange', () => (document.hidden ? pause() : active && resume()));
 new ResizeObserver(() => running && resize()).observe(canvas);
-dark.addEventListener('change', readColors);
 
 const tip = $('#tip');
 function placeTip() {

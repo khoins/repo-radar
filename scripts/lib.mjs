@@ -39,11 +39,27 @@ export function parseTrending(html) {
   return repos;
 }
 
-/** results: {period: {repos} | {error}}. A failed period keeps its previous list. */
+export const TOP_SIZE = 100;
+
+/** The most-starred repos, from GitHub's search API. It has no stars-gained figures. */
+export function parseTop({ items, incomplete_results: partial }) {
+  if (partial) throw new Error('GitHub search returned a partial result');
+  if (items.length < TOP_SIZE) throw new Error(`GitHub search returned ${items.length} of ${TOP_SIZE} repos`);
+  return items.map((i) => ({
+    name: i.full_name,
+    description: i.description ?? '',
+    language: i.language ?? null,
+    stars: i.stargazers_count,
+    topics: i.topics ?? [],
+  }));
+}
+
+/** results: {list: {repos} | {error}}. A failed list keeps its previous repos. */
 export function buildLatest(previous, results, now) {
   const lists = {};
-  for (const p of PERIODS) {
+  for (const p of [...PERIODS, 'top']) {
     const r = results[p];
+    if (!r) continue;
     lists[p] = r.error
       ? { fetchedAt: null, repos: [], ...previous?.lists?.[p], error: r.error }
       : { fetchedAt: now, repos: r.repos, error: null };

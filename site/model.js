@@ -77,3 +77,28 @@ export function ago(iso, now = Date.now()) {
   if (m < 60) return `${m} min ago`;
   return m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
 }
+
+/** One line about a repo: the first sentence of its description, without emoji. */
+export function brief({ description }) {
+  const text = (description ?? '')
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '')
+    .replace(/:[a-z0-9_+-]+:/g, '')
+    .split(' | ')[0]
+    .replace(/\s*\(?e\.g\..*$/s, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // Skip the opening characters, so "Next.js 16. A framework" is not cut to a fragment.
+  const end = text.slice(20).search(/[.!?](\s|$)/);
+  return (end < 0 ? text : text.slice(0, end + 20)).replace(/[:.\s]+$/, '') || 'No description';
+}
+
+/** by: rank, gained or stars. The list arrives in rank order. */
+export function sortRepos(repos, by) {
+  return by === 'rank' ? [...repos] : [...repos].sort((a, b) => b[by] - a[by]);
+}
+
+/** The next character on a drum of `size`. A flap far from its target jumps close, then steps through the last few. */
+export function nextFlap(from, to, size) {
+  const distance = (to - from + size) % size;
+  return distance > 6 ? (to - 5 + size) % size : (from + 1) % size;
+}

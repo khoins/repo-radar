@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { appendHistory, buildLatest, emptyHistory, parseTrending } from '../scripts/lib.mjs';
+import { appendHistory, buildLatest, emptyHistory, parseTop, parseTrending } from '../scripts/lib.mjs';
 
 const html = readFileSync(new URL('./fixtures/trending.html', import.meta.url), 'utf8');
 const repo = (name, stars = 10, gained = 1) => ({ name, stars, gained, topics: [] });
@@ -57,4 +57,24 @@ test('history keeps 30 days, drops forgotten repos, and skips failed periods', (
   assert.deepEqual(h.snaps[1].daily, [[0, 1, 9]]);
   assert.equal(h.firstSeen.daily['a/a'], T(1));
   assert.equal(h.firstSeen.daily['old/old'], undefined);
+});
+
+const item = (i) => ({ full_name: `o/r${i}`, description: i ? 'd' : null, language: null, stargazers_count: 1000 - i, topics: i ? ['t'] : undefined });
+
+test('reads the most-starred repos and refuses a short or partial reply', () => {
+  const items = Array.from({ length: 100 }, (_, i) => item(i));
+  const repos = parseTop({ incomplete_results: false, items });
+  assert.equal(repos.length, 100);
+  assert.deepEqual(repos[0], { name: 'o/r0', description: '', language: null, stars: 1000, topics: [] });
+  assert.throws(() => parseTop({ incomplete_results: false, items: items.slice(1) }), /99 of 100/);
+  assert.throws(() => parseTop({ incomplete_results: true, items }), /partial/);
+});
+
+test('the top list is saved beside the trending lists but stays out of history', () => {
+  const results = { ...all([repo('a/a')]), top: { repos: [repo('big/big')] } };
+  const first = buildLatest(null, results, T(1));
+  assert.equal(first.lists.top.repos[0].name, 'big/big');
+  const next = buildLatest(first, { ...results, top: { error: 'HTTP 500' } }, T(2));
+  assert.deepEqual([next.lists.top.repos[0].name, next.lists.top.error, next.lists.top.fetchedAt], ['big/big', 'HTTP 500', T(1)]);
+  assert.deepEqual(appendHistory(emptyHistory(), results, T(1)).repos, ['a/a']);
 });

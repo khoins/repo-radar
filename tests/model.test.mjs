@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { appendHistory, emptyHistory } from '../scripts/lib.mjs';
-import { ago, countBy, filterRepos, isNew, livePool, newStars, rankChange, series } from '../site/model.js';
+import { ago, brief, countBy, filterRepos, isNew, livePool, newStars, nextFlap, rankChange, series, sortRepos } from '../site/model.js';
 
 const T = (hour) => new Date(Date.UTC(2026, 0, 1, hour)).toISOString();
 const history = (...snaps) => snaps.reduce((h, [hour, names]) => {
@@ -66,4 +66,33 @@ test('ages read naturally', () => {
   assert.equal(ago(T(0), Date.parse(T(0))), 'just now');
   assert.equal(ago(T(0), Date.parse(T(5))), '5 h ago');
   assert.equal(ago(T(0), Date.parse(T(72))), '3 days ago');
+});
+
+test('brief keeps the first sentence and drops emoji, codes and cut-off examples', () => {
+  const b = (description) => brief({ description });
+  assert.equal(b('📡 Your own AI-powered news radar. Generates daily briefings. | 用 AI'), 'Your own AI-powered news radar');
+  assert.equal(b(':books: Freely available programming books'), 'Freely available programming books');
+  assert.equal(b('Run a fleet of bots with your own subscription (e.g. Codex). On desktop.'), 'Run a fleet of bots with your own subscription');
+  assert.equal(b("Google's Operations Research tools:"), "Google's Operations Research tools");
+  assert.equal(b(''), 'No description');
+  assert.equal(b(null), 'No description');
+});
+
+test('a flap reaches any character in at most six flips, and one step away takes one', () => {
+  const size = 45;
+  for (let from = 0; from < size; from++) {
+    for (let to = 0; to < size; to++) {
+      let at = from, flips = 0;
+      while (at !== to && flips < 99) { at = nextFlap(at, to, size); flips++; }
+      assert.ok(flips <= 6, `${from} to ${to} took ${flips}`);
+      if ((from + 1) % size === to) assert.equal(flips, 1);
+    }
+  }
+});
+
+test('sorting puts the biggest first, keeps ties in rank order, and leaves the input alone', () => {
+  const repos = [{ name: 'a', gained: 1, stars: 9 }, { name: 'b', gained: 5, stars: 9 }, { name: 'c', gained: 3, stars: 20 }];
+  const names = (by) => sortRepos(repos, by).map((r) => r.name).join('');
+  assert.deepEqual([names('rank'), names('gained'), names('stars')], ['abc', 'bca', 'cab']);
+  assert.equal(repos[0].name, 'a');
 });

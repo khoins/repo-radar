@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { PERIODS, appendHistory, buildLatest, emptyHistory, parseTrending } from './lib.mjs';
+import { PERIODS, appendHistory, buildLatest, emptyHistory, parseTop, parseTrending } from './lib.mjs';
 
 const DATA = process.env.DATA_DIR ?? 'site/data';
 const WEB = process.env.GITHUB_WEB ?? 'https://github.com';
@@ -32,16 +32,19 @@ async function readJson(file) {
   }
 }
 
+async function search(query) {
+  const token = process.env.GITHUB_TOKEN;
+  const res = await get(`${API}/search/repositories?per_page=100&${query}`, token ? { Authorization: `Bearer ${token}` } : {});
+  return res.json();
+}
+
 /** The Trending page has no topics, so fetch them (and exact star counts) from the search API. */
 async function enrich(repos, previous) {
   const known = new Map(PERIODS.flatMap((p) => previous?.lists[p].repos ?? []).map((r) => [r.name.toLowerCase(), r]));
   const found = new Map();
   try {
     const q = [...new Set(repos.map((r) => `repo:${r.name}`))].join(' ');
-    const token = process.env.GITHUB_TOKEN;
-    const url = `${API}/search/repositories?per_page=100&q=${encodeURIComponent(q)}`;
-    const res = await get(url, token ? { Authorization: `Bearer ${token}` } : {});
-    for (const i of (await res.json()).items) found.set(i.full_name.toLowerCase(), i);
+    for (const i of (await search(`q=${encodeURIComponent(q)}`)).items) found.set(i.full_name.toLowerCase(), i);
   } catch (e) {
     console.log(`::warning::Could not fetch topics: ${e.message}`);
   }
@@ -68,6 +71,13 @@ for (const p of PERIODS) {
 }
 const all = PERIODS.flatMap((p) => results[p].repos ?? []);
 if (all.length) await enrich(all, previous);
+try {
+  results.top = { repos: parseTop(await search('q=stars:%3E50000&sort=stars')) };
+  console.log(`top: ${results.top.repos.length} repos`);
+} catch (e) {
+  results.top = { error: e.message };
+  console.log(`::error::top: ${e.message}`);
+}
 
 await mkdir(DATA, { recursive: true });
 await writeFile(`${DATA}/latest.json`, JSON.stringify(buildLatest(previous, results, now), null, 1) + '\n');
