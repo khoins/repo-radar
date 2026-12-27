@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { appendHistory, emptyHistory } from '../scripts/lib.mjs';
-import { ago, brief, countBy, filterRepos, isNew, livePool, newStars, nextFlap, rankChange, series, sortRepos } from '../site/model.js';
+import { ago, brief, countBy, dotUnit, filterRepos, growth, growthText, isNew, newStars, rankChange, series, sortRepos } from '../site/model.js';
 
 const T = (hour) => new Date(Date.UTC(2026, 0, 1, hour)).toISOString();
 const history = (...snaps) => snaps.reduce((h, [hour, names]) => {
@@ -43,16 +43,6 @@ test('filters combine', () => {
   assert.deepEqual(countBy(repos, (r) => r.topics), [['ai', 2], ['cli', 1]]);
 });
 
-test('live pool dedupes, scales to stars per day, and respects the cap', () => {
-  const lists = {
-    daily: { repos: [{ name: 'a/a', gained: 50 }] },
-    weekly: { repos: [{ name: 'a/a', gained: 700 }, { name: 'b/b', gained: 70 }] },
-    monthly: { repos: [{ name: 'c/c', gained: 300 }] },
-  };
-  assert.deepEqual(livePool(lists, 9).map((r) => r.perDay), [50, 10, 10]);
-  assert.equal(livePool(lists, 2).length, 2);
-});
-
 test('new stars ignore the first sighting, un-starring and stale replies', () => {
   const seen = new Map();
   assert.deepEqual(newStars(seen, [['a/a', 10]]), []);
@@ -78,16 +68,18 @@ test('brief keeps the first sentence and drops emoji, codes and cut-off examples
   assert.equal(b(null), 'No description');
 });
 
-test('a flap reaches any character in at most six flips, and one step away takes one', () => {
-  const size = 45;
-  for (let from = 0; from < size; from++) {
-    for (let to = 0; to < size; to++) {
-      let at = from, flips = 0;
-      while (at !== to && flips < 99) { at = nextFlap(at, to, size); flips++; }
-      assert.ok(flips <= 6, `${from} to ${to} took ${flips}`);
-      if ((from + 1) % size === to) assert.equal(flips, 1);
-    }
-  }
+test('growth compares stars gained with what the repo had before', () => {
+  assert.equal(growth({ stars: 150, gained: 50 }), 0.5);
+  assert.equal(growth({ stars: 40, gained: 40 }), 40, 'a repo that started from nothing still sorts');
+  assert.deepEqual([0.0008, 0.0699, 0.16, 3.21, 11.4].map(growthText), ['+0.1%', '+7.0%', '+16%', '+321%', '12x']);
+});
+
+test('one dot is one star until the biggest repo would not fit', () => {
+  assert.equal(dotUnit(1380, 1425), 1);
+  assert.equal(dotUnit(1426, 1425), 2);
+  assert.equal(dotUnit(32184, 1400), 25);
+  assert.equal(dotUnit(9e9, 1400), 10e6);
+  assert.equal(dotUnit(5, 0), 1, 'no room yet, such as before the page is laid out');
 });
 
 test('sorting puts the biggest first, keeps ties in rank order, and leaves the input alone', () => {
@@ -95,4 +87,5 @@ test('sorting puts the biggest first, keeps ties in rank order, and leaves the i
   const names = (by) => sortRepos(repos, by).map((r) => r.name).join('');
   assert.deepEqual([names('rank'), names('gained'), names('stars')], ['abc', 'bca', 'cab']);
   assert.equal(repos[0].name, 'a');
+  assert.equal(sortRepos([{ name: 'a', stars: 100, gained: 9 }, { name: 'b', stars: 10, gained: 5 }], 'growth')[0].name, 'b');
 });

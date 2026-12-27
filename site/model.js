@@ -49,17 +49,6 @@ export function countBy(repos, values) {
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
-/** Repos for the live view, with stars per day estimated from the shortest list each is on. */
-export function livePool(lists, cap) {
-  const pool = new Map();
-  for (const [p, days] of [['daily', 1], ['weekly', 7], ['monthly', 30]]) {
-    for (const r of lists[p].repos) {
-      if (pool.size < cap && !pool.has(r.name)) pool.set(r.name, { name: r.name, perDay: r.gained / days });
-    }
-  }
-  return [...pool.values()];
-}
-
 /** Updates the high-water marks in `seen`; returns new stars per repo. A first sighting is a baseline. */
 export function newStars(seen, counts) {
   const out = [];
@@ -92,13 +81,26 @@ export function brief({ description }) {
   return (end < 0 ? text : text.slice(0, end + 20)).replace(/[:.\s]+$/, '') || 'No description';
 }
 
-/** by: rank, gained or stars. The list arrives in rank order. */
-export function sortRepos(repos, by) {
-  return by === 'rank' ? [...repos] : [...repos].sort((a, b) => b[by] - a[by]);
+/** Stars gained as a share of what the repo had before: 0.5 means it grew by half. */
+export const growth = ({ stars, gained }) => gained / Math.max(1, stars - gained);
+
+export function growthText(share) {
+  if (share >= 10) return `${Math.round(share + 1)}x`;
+  const percent = share * 100;
+  return `+${percent < 9.95 ? percent.toFixed(1) : Math.round(percent)}%`;
 }
 
-/** The next character on a drum of `size`. A flap far from its target jumps close, then steps through the last few. */
-export function nextFlap(from, to, size) {
-  const distance = (to - from + size) % size;
-  return distance > 6 ? (to - 5 + size) % size : (from + 1) % size;
+/** by: rank, gained, growth or stars. The list arrives in rank order. */
+export function sortRepos(repos, by) {
+  const value = by === 'growth' ? growth : (r) => r[by];
+  return by === 'rank' ? [...repos] : [...repos].sort((a, b) => value(b) - value(a));
+}
+
+/** Stars per dot: the smallest round number that lets the biggest repo fit in `room` dots. */
+export function dotUnit(biggest, room) {
+  if (room < 1) return 1;
+  for (let ten = 1; ; ten *= 10) for (const n of [1, 2, 2.5, 5]) {
+    const unit = n * ten;
+    if (Number.isInteger(unit) && biggest / unit <= room) return unit;
+  }
 }

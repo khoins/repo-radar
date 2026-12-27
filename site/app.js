@@ -1,7 +1,6 @@
 import { landingDelay, reposQuery, watchCounts } from './counts.js';
-import { FIGURE, PLAIN, SELECTED, createFlaps, setSound } from './flaps.js';
-import { ago, brief, countBy, filterRepos, isNew, newStars, rankChange, series, sortRepos } from './model.js';
-import { startLive, stopLive } from './live.js';
+import { ago, brief, countBy, filterRepos, growth, growthText, isNew, newStars, rankChange, series, sortRepos } from './model.js';
+import { fly, showLive, stopLive, updateLive } from './live.js';
 
 const $ = (s) => document.querySelector(s);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -14,7 +13,7 @@ const STALE_MS = 12 * 3600e3;
 
 const TOP = { top50: 50, top100: 100 };
 const TOP_QUERY = 'q=stars:%3E50000&sort=stars';
-const narrow = matchMedia('(max-width: 960px)'); // details open as a sheet
+const narrow = matchMedia('(max-width: 1180px)'); // details open under the repo
 
 let latest, history;
 let view = 'daily';
@@ -46,7 +45,7 @@ const scale = (min, max, from, to) => (v) => (max === min ? (from + to) / 2 : fr
 const extent = (vals) => [Math.min(...vals), Math.max(...vals)];
 
 function chart(points, key, title, label) {
-  const W = 440, H = 120, L = 46, R = 8, T = 10, B = 22;
+  const W = 340, H = 120, L = 52, R = 8, T = 10, B = 22;
   const real = points.filter((p) => p[key] != null);
   const [min, max] = extent(real.map((p) => p[key]));
   const sx = scale(...extent(points.map((p) => p.t)), L, W - R);
@@ -54,9 +53,11 @@ function chart(points, key, title, label) {
   const sy = key === 'rank' ? scale(min, max, T, H - B) : scale(min, max, H - B, T);
   const x = (p) => sx(p.t), y = (p) => sy(p[key]);
   const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${title}: ${label(real[0][key])} to ${label(real.at(-1)[key])}` });
+  // Close values would shorten to the same label, so those are written out in full.
+  const tick = compact.format(min) === compact.format(max) ? fmt : compact;
   for (const v of new Set([min, max])) {
     root.append(svg('line', { class: 'grid', x1: L, x2: W - R, y1: sy(v), y2: sy(v) }),
-      svg('text', { class: 'axis', x: L - 6, y: sy(v) + 4, 'text-anchor': 'end' }, key === 'rank' ? `#${v}` : compact.format(v)));
+      svg('text', { class: 'axis', x: L - 6, y: sy(v) + 4, 'text-anchor': 'end' }, key === 'rank' ? `#${v}` : tick.format(v)));
   }
   root.append(svg('text', { class: 'axis', x: L, y: H - 4 }, when.format(points[0].t)),
     svg('text', { class: 'axis', x: W - R, y: H - 4, 'text-anchor': 'end' }, when.format(points.at(-1).t)),
@@ -89,234 +90,164 @@ function detail(points) {
     chart(points, 'rank', 'Rank', (v) => `#${v}`));
 }
 
-// ---- The board
+// ---- The table
 
 let repos = [];        // the current list, in rank order
 let shown = [];        // after filters and sorting
 let picked = null;     // name of the selected repo
 let sort = 'rank';
-let geo = {};
-let paused = false;
+let paused = false;    // only the live view can be paused
 const landed = new Map(); // stars since the last update, by repo name
 
 const isTop = () => view in TOP;
 const short = (r) => r.name.split('/')[1];
 const extra = (r) => landed.get(r.name) ?? 0;
-const stars = (r) => r.stars + extra(r);
-const gained = (r) => r.gained + extra(r);
-const size = (r) => (isTop() ? stars(r) : gained(r));
-const pickedRepo = () => repos.find((r) => r.name === picked);
-// Long numbers are shortened rather than cut, so a flap never shows a wrong figure.
-const figure = (n, count, sign = '') => {
-  const full = sign + fmt.format(n);
-  return full.length <= count ? full : sign + compact.format(n);
+/** The repo with the stars counted since the last update added on. */
+const current = (r) => ({ ...r, stars: r.stars + extra(r), gained: r.gained + extra(r) });
+const size = (r) => (isTop() ? current(r).stars : current(r).gained);
+const plus = (n) => `+${fmt.format(n)}`;
+
+/** What each live number on the page says. Cells carry the key in data-live. */
+const FIGURES = {
+  lead: (r) => (isTop() ? fmt.format(r.stars) : plus(r.gained)),
+  growth: (r) => growthText(growth(r)),
+  stars: (r) => fmt.format(r.stars),
+  // Phones have room for one small number under the big one: the one the list is sorted by.
+  sub: (r) => (isTop() ? '' : sort === 'stars' ? `${compact.format(r.stars)} total` : growthText(growth(r))),
 };
 
-let flaps = createFlaps($('#board canvas'), $('#board'), () => { flaps = null; document.body.classList.add('plain'); });
-document.body.classList.toggle('plain', !flaps);
-
-/** Columns in flap widths. The same table places the flaps and the plain text used without WebGL. */
-function columns(width) {
-  if (width < 560) return { units: 25, cols: [['name', 0, 17], [isTop() ? 'stars' : 'gained', 18, 7]] };
-  const wide = width > 1000;
-  const cols = wide ? [['rank', 0, 3], ['name', 4, 36], ['language', 41, 10]] : [['rank', 0, 3], ['name', 4, 25]];
-  if (!isTop()) cols.push(['gained', wide ? 52 : 30, 7]);
-  cols.push(['stars', wide ? 60 : 38, 8]);
-  return { units: wide ? 68 : 46, cols };
+function fill(node, r) {
+  const now = current(r);
+  for (const cell of node.querySelectorAll('[data-live]')) cell.textContent = FIGURES[cell.dataset.live](now);
 }
 
-function cellText(r, col, count) {
-  if (col === 'rank') return String(r.rank);
-  if (col === 'gained') return figure(gained(r), count, '+');
-  if (col === 'stars') return figure(stars(r), count);
-  if (col === 'name') return geo.wide ? r.name : short(r);
-  const language = r.language ?? '';
-  return language.length > count ? language.split(' ')[0] : language;
+function live(tag, key, className = '') {
+  const node = el(tag, { className });
+  node.dataset.live = key;
+  return node;
 }
 
-function layout() {
-  const board = $('#board').getBoundingClientRect();
-  const { units, cols } = columns(board.width);
-  const cw = board.width / units, ch = Math.min(cw * 1.7, 28);
-  geo = { width: board.width, cw, ch, cols, pitch: ch + 31, phone: units === 25, wide: units === 68 };
-  $('#repos').style.height = `${shown.length * geo.pitch}px`;
-  const top = $('#repos').getBoundingClientRect().top - board.top;
-  const big = $('#big').getBoundingClientRect();
-  const bigCount = isTop() ? 10 : 7;
-  const groups = [{ id: 'big', x: big.left - board.left, y: big.top - board.top, count: bigCount, w: big.width / bigCount, h: big.height }];
-  // Every row of the list gets flaps, so filtering turns rows blank instead of cutting them off.
-  repos.forEach((_, i) => {
-    for (const [col, at, count] of cols) groups.push({ id: col + i, x: at * cw, y: top + i * geo.pitch + 3, count, w: cw, h: ch });
-  });
-  flaps?.layout(board.width, top + shown.length * geo.pitch, groups);
-}
-
-/** wave: turn the rows over from the top down, as when a list first appears. */
-function writeFlaps(wave) {
-  const total = fmt.format(repos.reduce((sum, r) => sum + size(r), 0));
-  $('#big').textContent = total;
-  flaps?.put('big', total, { right: true, kind: FIGURE });
-  repos.forEach((_, i) => {
-    const r = shown[i];
-    for (const [col, , count] of geo.cols) {
-      const text = r ? cellText(r, col, count) : '';
-      const highlight = col === 'gained' || (isTop() && col === 'stars');
-      flaps?.put(col + i, text, {
-        delay: wave ? Math.min(i, 16) * 14 : 0,
-        right: ['rank', 'gained', 'stars'].includes(col),
-        kind: highlight ? FIGURE : r?.name === picked ? SELECTED : PLAIN,
-      });
-      const plain = $('#repos').children[i]?.querySelector(`.v[data-col=${col}]`);
-      if (plain) plain.textContent = text;
-    }
-  });
-}
-
-function row(r, i, max) {
-  const { cw, ch, pitch, cols, phone, wide } = geo;
-  const b = el('button', { type: 'button' });
-  b.dataset.name = r.name;
-  b.style.cssText = `top:${i * pitch}px;height:${pitch - 3}px`;
-  for (const [col, at, count] of cols) {
-    const v = el('span', { className: 'v' });
-    v.dataset.col = col;
-    v.style.cssText = `left:${10 + at * cw}px;width:${count * cw}px;line-height:${ch}px;font-size:${cw * 1.3}px`;
-    b.append(v);
-  }
-  // Whatever the flaps have no room for goes at the start of the line below.
-  const lead = [];
-  if (phone) lead.push(`${r.rank}.`);
-  if (phone ? short(r).length > 17 : wide ? r.name.length > 36 : short(r).length > 25) lead.push(`${short(r)}:`);
-  if (!wide && !phone && r.language) lead.push(`${r.language}.`);
+function row(r) {
   const move = r.change > 0 ? `Up ${r.change}` : r.change < 0 ? `Down ${-r.change}` : '';
-  const line = el('span', { className: 'line-2' },
-    r.isNew ? el('b', { textContent: 'New' }) : null,
-    move ? el('b', { textContent: move, title: 'Compared with a day ago' }) : null,
-    [...lead, brief(r)].join(' '));
-  line.style.cssText = `top:${ch + 4}px;left:${phone ? 10 : 10 + 4 * cw}px`;
-  const bar = el('i');
-  bar.style.transform = `scaleX(${size(r) / max})`;
-  b.append(line, el('span', { className: 'bar-2' }, bar));
-  b.setAttribute('aria-label', [`${r.name}, rank ${r.rank}`, move, r.isNew ? 'new' : '',
-    isTop() ? '' : `${fmt.format(gained(r))} stars gained ${WORDS[view]}`, `${fmt.format(stars(r))} stars in total`,
-    r.language, brief(r)].filter(Boolean).join(', '));
-  b.setAttribute('aria-pressed', String(r.name === picked));
+  const b = el('button', { type: 'button' },
+    el('span', { className: 'name' }, short(r), ' ', el('small', { textContent: r.name.split('/')[0] })),
+    el('span', { className: 'brief' },
+      r.isNew ? el('b', { textContent: 'New ' }) : null,
+      move ? el('b', { textContent: `${move} `, title: 'Compared with a day ago' }) : null,
+      brief(r)));
   b.onclick = () => pick(r.name);
-  return el('li', {}, b);
+  const lead = live('span', 'lead', 'lead');
+  const tr = el('tr', {},
+    el('td', { className: 'rank', textContent: r.rank }),
+    el('th', { scope: 'row' }, b),
+    el('td', { className: 'language', textContent: r.language ?? '' }),
+    el('td', { className: 'num' }, lead, el('span', { className: 'meter' }, el('i')), live('span', 'sub', 'sub')));
+  if (!isTop()) tr.append(live('td', 'growth', 'num wide'), live('td', 'stars', 'num wide'));
+  tr.dataset.name = r.name;
+  fill(tr, r);
+  return tr;
+}
+
+function sortButton(id, label) {
+  const b = el('button', { type: 'button' }, label, el('span', { ariaHidden: 'true', textContent: sort === id ? (id === 'rank' ? ' ▲' : ' ▼') : '' }));
+  b.setAttribute('aria-pressed', String(sort === id));
+  b.dataset.sort = id;
+  b.onclick = () => {
+    const group = b.closest('#sorts, thead');
+    sort = id;
+    renderRows();
+    group.querySelector(`[data-sort=${id}]`).focus();
+  };
+  return b;
 }
 
 function renderSorts() {
-  if (isTop()) return $('#sorts').replaceChildren(el('p', { textContent: 'Most stars first' }));
-  const at = Object.fromEntries(geo.cols.map(([col, x]) => [col, x * geo.cw]));
-  $('#sorts').replaceChildren(...[
-    ['rank', 'Trending rank', 0],
-    ['gained', 'Gained', geo.phone ? geo.width * 0.46 : at.gained],
-    ['stars', geo.phone ? 'Total' : 'Total stars', geo.phone ? geo.width * 0.76 : at.stars],
-  ].map(([id, label, x]) => {
-    const arrow = svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
-    arrow.append(svg('path', { d: 'M5 9h14l-7 8z' }));
-    const b = el('button', { type: 'button' }, label, arrow);
-    b.setAttribute('aria-pressed', String(sort === id));
-    b.style.left = `${x}px`;
-    b.onclick = () => {
-      sort = id;
-      renderRows();
-      $('#sorts [aria-pressed=true]').focus();
-    };
-    return b;
-  }));
+  const th = (content, className = '') => el('th', { scope: 'col', className }, content);
+  const heads = isTop()
+    ? [th('Rank', 'rank'), th('Repo'), th('Language', 'language'), th('Total stars', 'num')]
+    : [th(sortButton('rank', 'Rank'), 'rank'), th('Repo'), th('Language', 'language'), th(sortButton('gained', 'Gained'), 'num'),
+      th(sortButton('growth', 'Growth'), 'num wide'), th(sortButton('stars', 'Total stars'), 'num wide')];
+  $('#table thead tr').replaceChildren(...heads);
+  // Phones have no room for column headings, so sorting gets its own row.
+  $('#sorts').replaceChildren(...(isTop() ? [] : [['rank', 'Rank'], ['gained', 'Gained'], ['growth', 'Growth'], ['stars', 'Total stars']].map((s) => sortButton(...s))));
 }
 
 let feedError = '';
 function renderStatus() {
   const filtered = shown.length < repos.length ? `Showing ${shown.length} of ${repos.length} repos. ` : '';
   $('#status').textContent = filtered + feedError;
-}
-
-// The message takes up a line, so the flaps have to move with the rows.
-function showFeedError(message) {
-  feedError = message;
-  renderStatus();
-  layout();
+  $('#live-status').textContent = feedError;
 }
 
 function renderRows() {
   const form = $('#filters');
-  shown = sortRepos(filterRepos(repos, { q: form.q.value, language: form.language.value, topic: form.topic.value, onlyNew: form.onlyNew.checked && !isTop() }),
-    isTop() ? 'rank' : sort);
+  shown = sortRepos(filterRepos(repos.map(current), { q: form.q.value, language: form.language.value, topic: form.topic.value, onlyNew: form.onlyNew.checked && !isTop() }),
+    isTop() ? 'rank' : sort).map((r) => repos[r.rank - 1]);
   if (!shown.some((r) => r.name === picked)) picked = narrow.matches ? null : shown[0]?.name ?? null;
   $('#empty').hidden = shown.length > 0;
   $('#empty').textContent = repos.length ? 'No repos match these filters.' : 'No data yet. The next scheduled update fills this in.';
   renderStatus();
-  layout();
   renderSorts();
+  $('#repos').replaceChildren(...shown.map(row));
+  $('#table').classList.toggle('top', isTop());
+  renderSummary();
+  renderPicked();
+}
+
+function renderSummary() {
+  const list = latest.lists[isTop() ? 'top' : view];
+  const total = fmt.format(repos.reduce((sum, r) => sum + size(r), 0));
+  $('#summary').replaceChildren(
+    isTop() ? `The ${repos.length} most-starred repos hold ${total} stars` : `${repos.length} repos gained ${total} stars ${WORDS[view]}`,
+    el('small', { textContent: list?.fetchedAt ? ` Updated ${ago(list.fetchedAt)}` : '' }));
   const max = Math.max(1, ...repos.map(size));
-  $('#repos').replaceChildren(...shown.map((r, i) => row(r, i, max)));
-  renderPanel();
-  writeFlaps(true);
+  for (const tr of $('#repos').querySelectorAll('tr[data-name]')) {
+    tr.querySelector('.meter i').style.width = `${(size(repos.find((r) => r.name === tr.dataset.name)) / max) * 100}%`;
+  }
 }
 
-function renderPanel(open = false) {
-  const r = pickedRepo();
-  const panel = $('#panel');
-  panel.hidden = !r;
-  panel.classList.toggle('open', open);
-  if (!r) return panel.replaceChildren();
-  const fact = (term, value, key) => {
-    const dd = el('dd', { textContent: value });
-    if (key) dd.dataset.live = key;
-    return el('div', {}, el('dt', { textContent: term }), dd);
-  };
-  const facts = [fact('Total stars', fmt.format(stars(r)), 'stars')];
-  if (isTop()) facts.push(fact('Rank', String(r.rank)));
-  else facts.unshift(fact(`Gained ${WORDS[view]}`, `+${fmt.format(gained(r))}`, 'gained'));
-  for (const [p, label] of Object.entries(LABELS)) {
-    if (p === view) continue;
+function renderPanel(r) {
+  const places = Object.entries(LABELS).map(([p, label]) => {
     const i = latest.lists[p].repos.findIndex((o) => o.name === r.name);
-    facts.push(fact(label, i < 0 ? 'Not listed' : `Rank ${i + 1}`));
-  }
-  const cross = svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
-  cross.append(svg('path', { d: 'M6 6l12 12M18 6L6 18' }));
-  const close = el('button', { type: 'button', id: 'close', 'aria-label': 'Close details' }, cross);
-  close.onclick = closeSheet;
-  const buttons = el('div', { className: 'actions' });
-  if (!isTop()) {
-    const toggle = el('button', { type: 'button', textContent: 'History' });
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.onclick = () => {
-      const show = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(show));
-      show ? panel.append(detail(series(history, view, r.name))) : panel.querySelector('.detail').remove();
-    };
-    buttons.append(toggle);
-  }
-  buttons.append(el('a', { className: 'go', href: `https://github.com/${r.name}`, target: '_blank', rel: 'noopener', textContent: 'Open on GitHub' }));
-  panel.replaceChildren(close,
-    el('div', { className: 'about' },
-      el('h2', {}, short(r), ' ', el('span', { textContent: `by ${r.name.split('/')[0]}` })),
-      el('p', { textContent: r.description || 'No description' })),
-    el('dl', {}, ...facts), buttons);
+    return el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: i < 0 ? 'Not listed' : `No. ${i + 1}` }));
+  });
+  $('#panel').replaceChildren(...[
+    el('div', { className: 'title' }, el('p', { textContent: r.name.split('/')[0] }), el('h2', { textContent: short(r) })),
+    el('p', { className: 'facts' }, [r.name.split('/')[0], r.language].filter(Boolean).join(', '), ', ', live('span', 'stars'), ' stars'),
+    el('p', { textContent: r.description || 'No description' }),
+    el('dl', {}, ...places),
+    r.topics.length ? el('p', { className: 'topics', textContent: `Topics: ${r.topics.join(', ')}` }) : null,
+    el('a', { className: 'go', href: `https://github.com/${r.name}`, target: '_blank', rel: 'noopener', textContent: 'Open on GitHub' }),
+    isTop() ? null : detail(series(history, view, r.name)),
+  ].filter(Boolean));
+  fill($('#panel'), r);
 }
 
-function markPicked() {
-  for (const b of $('#repos').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.name === picked));
-  writeFlaps(false);
+/** Marks the selected row and puts its details beside the table, or under the row when there is no room. */
+function renderPicked() {
+  const r = repos.find((o) => o.name === picked);
+  const panel = $('#panel');
+  $('#side').append(panel);
+  $('#repos .open')?.remove();
+  for (const tr of $('#repos').rows) {
+    const on = tr.dataset.name === picked;
+    tr.classList.toggle('on', on);
+    const b = tr.querySelector('button');
+    b.removeAttribute(narrow.matches ? 'aria-pressed' : 'aria-expanded');
+    b.setAttribute(narrow.matches ? 'aria-expanded' : 'aria-pressed', String(on));
+  }
+  panel.hidden = !r;
+  if (!r) return panel.replaceChildren();
+  renderPanel(r);
+  if (narrow.matches) $('#repos .on').after(el('tr', { className: 'open on' }, el('td', { colSpan: [...$('#repos .on').cells].filter((c) => c.offsetWidth).length }, panel)));
 }
+
 function pick(name) {
-  picked = name;
-  renderPanel(true);
-  markPicked();
-  if (narrow.matches) $('#close').focus();
-}
-function closeSheet() {
-  const name = picked;
-  if (narrow.matches) picked = null;
-  renderPanel();
-  markPicked();
-  [...$('#repos').querySelectorAll('button')].find((b) => b.dataset.name === name)?.focus();
+  picked = narrow.matches && picked === name ? null : name;
+  renderPicked();
 }
 
-// ---- Live star counts on the board
+// ---- Live star counts, for the table and the live view
 
 let stopWatching, landings = [];
 function stopFeed() {
@@ -327,33 +258,39 @@ function stopFeed() {
 }
 function startFeed() {
   stopFeed();
-  if (view === 'live' || paused || document.hidden || !repos.length) return;
+  if ((paused && view === 'live') || document.hidden || !repos.length) return;
   const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
   // Starting from what the page shows means the first check brings it up to date.
-  const seen = new Map(repos.map((r) => [r.name.toLowerCase(), stars(r)]));
+  const seen = new Map(repos.map((r) => [r.name.toLowerCase(), current(r).stars]));
   let first = true;
   stopWatching = watchCounts(isTop() ? TOP_QUERY : reposQuery(repos.map((r) => r.name)), (counts) => {
-    if (feedError) showFeedError('');
+    showFeedError('');
     for (const { name, delta } of newStars(seen, counts.filter(([n]) => byName.has(n)))) {
       const r = byName.get(name);
       if (first) landed.set(r.name, extra(r) + delta);
-      else for (let i = 0; i < delta; i++) landings.push(setTimeout(land, landingDelay(), r));
+      else for (let i = 0; i < delta; i++) landings.push(setTimeout(arrive, landingDelay(), r));
     }
     first = false;
     refreshCounts();
   }, showFeedError);
 }
-function land(r) {
-  landed.set(r.name, extra(r) + 1);
-  refreshCounts();
+function arrive(r) {
+  const land = () => {
+    landed.set(r.name, extra(r) + 1);
+    refreshCounts();
+  };
+  view === 'live' ? fly(r.name, land) : land();
+}
+function showFeedError(message) {
+  feedError = message;
+  renderStatus();
 }
 function refreshCounts() {
-  writeFlaps(false);
-  const r = pickedRepo();
-  if (!r) return;
-  for (const dd of $('#panel').querySelectorAll('[data-live]')) {
-    dd.textContent = dd.dataset.live === 'stars' ? fmt.format(stars(r)) : `+${fmt.format(gained(r))}`;
-  }
+  if (view === 'live') return updateLive(repos.map(current));
+  for (const tr of $('#repos').querySelectorAll('tr[data-name]')) fill(tr, repos.find((r) => r.name === tr.dataset.name));
+  const r = repos.find((o) => o.name === picked);
+  if (r) fill($('#panel'), r);
+  renderSummary();
 }
 
 function renderNotice() {
@@ -385,12 +322,6 @@ function renderList() {
   fillSelect(form.language, 'All languages', countBy(repos, (r) => (r.language ? [r.language] : [])));
   fillSelect(form.topic, 'All topics', countBy(repos, (r) => r.topics).filter(([t, n]) => n > 1 || t === form.topic.value));
   $('#only-new').hidden = isTop();
-  $('#big').className = isTop() ? 'wide' : '';
-  const updated = list.fetchedAt ? `, updated ${ago(list.fetchedAt)}` : '';
-  $('#summary').textContent = isTop()
-    ? `total stars across the ${repos.length} most-starred repos${updated}`
-    : `stars gained ${WORDS[view]} by ${repos.length} trending repos${updated}`;
-  $('#foot').textContent = `Yellow bars compare ${isTop() ? 'total stars' : 'stars gained'}. Star counts are checked with GitHub every 10 seconds while this page is open.`;
   picked = null;
   feedError = '';
   renderRows();
@@ -405,15 +336,16 @@ function route() {
   }
   $('#list-view').hidden = live;
   $('#live-view').hidden = !live;
-  $('#pause').hidden = $('#sound').hidden = live;
+  $('#pause').hidden = !live;
   scrollTo(0, 0);
   stopFeed();
-  if (live) startLive(latest.lists);
-  else {
-    stopLive();
-    renderList();
-    startFeed();
-  }
+  stopLive();
+  if (live) {
+    repos = latest.lists.daily.repos.map((r, i) => ({ ...r, rank: i + 1 }));
+    showLive(repos.map(current));
+    showFeedError(repos.length ? '' : 'No trending repos to watch yet. The first scheduled update fills this in.');
+  } else renderList();
+  startFeed();
 }
 
 const load = async (file) => {
@@ -424,7 +356,7 @@ const load = async (file) => {
 
 $('#filters').addEventListener('input', renderRows);
 $('#filters').addEventListener('submit', (e) => e.preventDefault());
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && narrow.matches && $('#panel').classList.contains('open')) closeSheet(); });
+narrow.addEventListener('change', () => view !== 'live' && latest && renderRows());
 
 // Night follows the device until the button is used, then remembers that choice.
 const root = document.documentElement;
@@ -442,13 +374,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
 showTheme();
 $('#pause').onclick = () => {
   paused = !paused;
+  if (paused) stopLive();
   $('#pause').setAttribute('aria-pressed', String(paused));
   startFeed();
-};
-$('#sound').onclick = () => {
-  const on = $('#sound').getAttribute('aria-pressed') !== 'true';
-  $('#sound').setAttribute('aria-pressed', String(on));
-  setSound(on);
 };
 
 try {
@@ -456,10 +384,12 @@ try {
   renderNotice();
   addEventListener('hashchange', route);
   route();
-  document.addEventListener('visibilitychange', () => (document.hidden ? stopFeed() : startFeed()));
-  // Only a new width moves the columns. Everything else that changes height already lays the board out.
-  new ResizeObserver(() => { if (view !== 'live' && $('#board').getBoundingClientRect().width !== geo.width) renderRows(); }).observe($('#board'));
-  document.fonts.ready.then(() => view !== 'live' && layout());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return startFeed();
+    // Stars in the air are dropped with the feed, or the next check would count them twice.
+    stopFeed();
+    stopLive();
+  });
 } catch (e) {
   console.error(e);
   $('#notice').textContent = 'No data to show. Either the first update has not run yet or the data could not be loaded.';

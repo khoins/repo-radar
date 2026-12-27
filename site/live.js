@@ -1,276 +1,190 @@
-import { landingDelay, reposQuery, watchCounts } from './counts.js';
-import { livePool, newStars } from './model.js';
+// The live view: every star gained today is a dot, and new ones fly in and land on their repo.
+import { brief, dotUnit } from './model.js';
 
-const RACE_ROWS = 10;
 const $ = (s) => document.querySelector(s);
-const canvas = $('#sky canvas');
-const ctx = canvas.getContext('2d');
+const NEW = '#ffa94a';
+const WARM_MS = 45_000; // how long a landed star stays orange
+const FLIGHT_MS = 1500;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const short = (name) => name.split('/')[1];
-const link = (name) => `https://github.com/${name}`;
+const phone = matchMedia('(max-width: 760px)');
+const fmt = new Intl.NumberFormat('en');
 
-let bubbles = [];      // {name, perDay, r, x, y, vx, vy, pulse, phase}
-let flying = [];       // stars on their way: {b, x0, y0, bend, start, ms}
-let queue = [];        // stars due to launch: {b, at}
-let pops = [];         // "+1" labels: {b, start}
-const seen = new Map();   // highest star count per repo
-const gained = new Map(); // stars landed this session
-const rows = new Map();   // race list items
-let total = 0;
-let running = false, frame, stopWatching;
-let W = 0, H = 0, hover = null, colors = {}, font = '';
+let lanes = new Map(); // repo name -> {canvas, ctx, dots, num, count, warm, flights}
+let frame, timer;
+let unit = 1, grid, W = 0, H = 0, dpr = 1;
 
-function readColors() {
-  const css = getComputedStyle(canvas);
-  for (const c of ['bubble', 'bubble-edge', 'ink', 'star', 'star-ink']) colors[c] = css.getPropertyValue(`--${c}`).trim();
-  font = getComputedStyle(document.body).fontFamily;
+const spot = (i) => [(Math.floor(i / grid.deep) + 0.5) * grid.pitch, (i % grid.deep + 0.5) * grid.pitch + grid.pad];
+const dotCount = (lane) => Math.max(lane.count > 0 ? 1 : 0, Math.floor(lane.count / unit));
+
+function circle(ctx, [x, y], r) {
+  ctx.moveTo(x + r, y);
+  ctx.arc(x, y, r, 0, Math.PI * 2);
 }
 
-function resize() {
-  const box = canvas.getBoundingClientRect();
-  if (!box.width || !box.height) return;
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  W = box.width; H = box.height;
-  canvas.width = W * dpr; canvas.height = H * dpr;
+/** Thousands of dots are slow to draw one by one, so each lane keeps a picture of them. */
+function drawDots(lane) {
+  const ctx = lane.dots.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  // Area tracks stars per day; together the bubbles fill about a third of the space.
-  // The floor keeps quiet repos clickable.
-  const sum = bubbles.reduce((s, b) => s + b.perDay, 0) || 1;
-  const k = Math.sqrt((W * H * 0.36) / (Math.PI * sum));
-  const biggest = Math.min(W, H) * 0.2;
-  for (const b of bubbles) b.r = Math.max(13, Math.min(biggest, k * Math.sqrt(b.perDay)));
-}
-
-function step(now) {
-  for (const b of bubbles) {
-    const drift = calm.matches ? 0 : 0.012;
-    b.vx += (W / 2 - b.x) * 0.0002 * (H / W) + Math.cos(now / 2600 + b.phase) * drift;
-    b.vy += (H / 2 - b.y) * 0.0002 + Math.sin(now / 3100 + b.phase) * drift;
-  }
-  for (let pass = 0; pass < 6; pass++) separate();
-  for (const b of bubbles) {
-    b.vx *= 0.92; b.vy *= 0.92;
-    b.x = Math.max(b.r + 4, Math.min(W - b.r - 4, b.x + b.vx));
-    b.y = Math.max(b.r + 4, Math.min(H - b.r - 34, b.y + b.vy));
-    b.pulse *= 0.94;
-  }
-}
-
-function separate() {
-  for (let i = 0; i < bubbles.length; i++) {
-    for (let j = i + 1; j < bubbles.length; j++) {
-      const a = bubbles[i], b = bubbles[j];
-      const dx = b.x - a.x || 0.01, dy = b.y - a.y || 0.01;
-      const d = Math.hypot(dx, dy), overlap = a.r + b.r + 5 - d;
-      if (overlap <= 0) continue;
-      // The lighter bubble moves more.
-      const share = (b.r * b.r) / (a.r * a.r + b.r * b.r), push = overlap * 0.5;
-      a.x -= (dx / d) * push * share; a.y -= (dy / d) * push * share;
-      b.x += (dx / d) * push * (1 - share); b.y += (dy / d) * push * (1 - share);
-    }
-  }
-}
-
-function land(b) {
-  b.pulse = 1;
-  pops.push({ b, start: performance.now() });
-  gained.set(b.name, (gained.get(b.name) ?? 0) + 1);
-  total++;
-  renderRace();
-}
-
-function starPath(x, y, r, spin) {
-  ctx.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const a = spin + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r;
-    ctx.lineTo(x + Math.sin(a) * rr, y - Math.cos(a) * rr);
-  }
-  ctx.closePath();
-}
-
-// Shortens a repo name to fit its bubble; empty when even a few letters will not fit.
-function fit(text, width) {
-  if (ctx.measureText(text).width <= width) return text;
-  let n = text.length;
-  while (n > 3 && ctx.measureText(`${text.slice(0, n)}…`).width > width) n--;
-  return n > 3 ? `${text.slice(0, n)}…` : '';
-}
-
-function draw(now) {
   ctx.clearRect(0, 0, W, H);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (const b of bubbles) {
-    const r = b.r * (1 + b.pulse * 0.07);
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  for (let i = dotCount(lane); i--;) circle(ctx, spot(i), grid.pitch / 3);
+  ctx.fill();
+}
+
+function paint(lane, now) {
+  const { ctx } = lane;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, lane.canvas.width, lane.canvas.height);
+  if (!lane.dots.width) return;
+  ctx.drawImage(lane.dots, 0, 0);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = ctx.strokeStyle = NEW;
+  const last = dotCount(lane) - 1;
+  for (const { at, i } of lane.warm) {
+    const age = now - at, pop = calm.matches ? 0 : Math.max(0, 1 - age / 700), dot = spot(Math.min(i, last));
+    ctx.globalAlpha = Math.max(0, Math.min(1, 1.3 * (1 - age / WARM_MS)));
     ctx.beginPath();
-    ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
-    ctx.fillStyle = colors.bubble;
+    circle(ctx, dot, (grid.pitch / 3) * (1.35 + pop * 2));
     ctx.fill();
-    ctx.lineWidth = b === hover ? 2.5 : 1.25;
-    ctx.strokeStyle = b === hover ? colors.ink : colors['bubble-edge'];
+    if (!pop) continue;
+    ctx.globalAlpha = pop;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    circle(ctx, dot, 4 + (1 - pop) * 20);
     ctx.stroke();
-    if (b.pulse > 0.02) {
-      ctx.globalAlpha = b.pulse;
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = colors.star;
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, r + (1 - b.pulse) * 16, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
-    const size = Math.max(11, Math.min(20, b.r * 0.3));
-    ctx.font = `600 ${size}px ${font}`;
-    const label = b.r > 20 ? fit(short(b.name), b.r * 1.75) : '';
-    const n = gained.get(b.name);
-    const two = n && b.r > 28;
-    ctx.fillStyle = colors.ink;
-    if (label) ctx.fillText(label, b.x, b.y - (two ? size * 0.55 : 0));
-    if (two) {
-      ctx.fillStyle = colors['star-ink'];
-      ctx.fillText(`+${n}`, b.x, b.y + size * 0.7);
-    }
   }
-
-  flying = flying.filter((s) => {
-    const p = (now - s.start) / s.ms;
-    if (p >= 1) { land(s.b); return false; }
-    const at = (q) => {
-      const e = q * q;
-      return [s.x0 + (s.b.x - s.x0) * e + Math.sin(q * Math.PI) * s.bend, s.y0 + (s.b.y - s.y0) * e];
-    };
-    ctx.strokeStyle = colors.star;
+  ctx.globalAlpha = 1;
+  const [tx, ty] = spot(last + 1);
+  for (const f of lane.flights) {
+    const p = Math.min(1, (now - f.start) / FLIGHT_MS), e = 1 - (1 - p) ** 2.2;
+    const x = W + 20 + (tx - W - 20) * e, y = f.y + (ty - f.y) * e, tail = 170 * (1 - p) + 12;
+    const glow = ctx.createLinearGradient(x, 0, x + tail, 0);
+    glow.addColorStop(0, NEW);
+    glow.addColorStop(1, `${NEW}00`);
+    ctx.strokeStyle = glow;
+    ctx.lineWidth = 3;
     ctx.lineCap = 'round';
-    for (let i = 0; i < 9; i++) {
-      const q = Math.max(0, p - i * 0.014), q2 = Math.max(0, q - 0.014);
-      ctx.globalAlpha = 0.5 * (1 - i / 9);
-      ctx.lineWidth = 3.5 * (1 - i / 9);
-      ctx.beginPath(); ctx.moveTo(...at(q)); ctx.lineTo(...at(q2)); ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = colors.star;
-    starPath(...at(p), 8, p * 7);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + tail, y + (f.y - y) * 0.25);
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    circle(ctx, [x, y], 4);
     ctx.fill();
-    return true;
-  });
-
-  ctx.font = `700 15px ${font}`;
-  ctx.fillStyle = colors['star-ink'];
-  pops = pops.filter(({ b, start }) => {
-    const p = (now - start) / 1300;
-    if (p >= 1) return false;
-    ctx.globalAlpha = 1 - p;
-    ctx.fillText('+1', b.x, b.y - b.r - 8 - p * 22);
-    ctx.globalAlpha = 1;
-    return true;
-  });
+  }
 }
 
-function tick(now) {
-  if (!running) return;
-  queue = queue.filter((s) => {
-    if (now < s.at) return true;
-    if (calm.matches) { land(s.b); return false; }
-    const side = Math.random() < 0.5 ? -20 : W + 20;
-    flying.push({ b: s.b, x0: side, y0: Math.random() * H * 0.6, bend: (Math.random() - 0.5) * 120, start: now, ms: 1200 + Math.random() * 700 });
-    return false;
-  });
-  step(now);
-  draw(now);
-  if (hover) placeTip();
-  frame = requestAnimationFrame(tick);
-}
-
-function renderRace() {
-  $('#total').textContent = total.toLocaleString('en');
-  const top = [...gained].sort((a, b) => b[1] - a[1]).slice(0, RACE_ROWS);
-  const names = new Set(top.map(([n]) => n));
-  for (const [n, li] of rows) if (!names.has(n)) { li.remove(); rows.delete(n); }
-  const list = $('#race');
-  top.forEach(([name, n], i) => {
-    let li = rows.get(name);
-    if (!li) {
-      li = document.createElement('li');
-      const a = document.createElement('a');
-      Object.assign(a, { href: link(name), target: '_blank', rel: 'noopener', title: name });
-      const label = document.createElement('span');
-      label.textContent = short(name);
-      a.append(label, document.createElement('b'));
-      const bar = document.createElement('div');
-      bar.className = 'bar';
-      li.append(a, bar);
-      rows.set(name, li);
-      list.append(li);
-    }
-    li.style.transform = `translateY(${i * 44}px)`;
-    li.querySelector('b').textContent = `+${n}`;
-    li.querySelector('.bar').style.width = `${(n / top[0][1]) * 100}%`;
-  });
-  list.style.height = `${top.length * 44}px`;
-  $('#race-empty').hidden = top.length > 0;
-}
-
-function onCounts(counts) {
-  const byName = new Map(bubbles.map((b) => [b.name.toLowerCase(), b]));
+/** Draws every frame while something moves, and only now and then while orange dots fade. */
+function tick() {
   const now = performance.now();
-  for (const { name, delta } of newStars(seen, counts)) {
-    const b = byName.get(name);
-    if (b) for (let i = 0; i < delta; i++) queue.push({ b, at: now + landingDelay() });
+  let moving = false, fading = false;
+  for (const lane of lanes.values()) {
+    const arrived = lane.flights.filter((f) => now - f.start >= FLIGHT_MS);
+    lane.flights = lane.flights.filter((f) => !arrived.includes(f));
+    for (const f of arrived) touchDown(lane, f.land, now);
+    if (!lane.flights.length && !lane.warm.length) continue;
+    lane.warm = lane.warm.filter((w) => now - w.at < WARM_MS);
+    paint(lane, now);
+    moving ||= lane.flights.length > 0 || (!calm.matches && lane.warm.some((w) => now - w.at < 700));
+    fading ||= lane.warm.length > 0;
   }
-  $('#live-status').textContent = `Watching ${counts.length} trending repos`;
+  schedule(moving, fading);
 }
-
-function resume() {
-  if (running || document.hidden || !bubbles.length) return;
-  running = true;
-  readColors();
-  resize();
-  frame = requestAnimationFrame(tick);
-  stopWatching = watchCounts(reposQuery(bubbles.map((b) => b.name)), onCounts, (m) => { $('#live-status').textContent = m; });
-}
-
-function pause() {
-  running = false;
+function schedule(moving, fading = false) {
   cancelAnimationFrame(frame);
-  stopWatching?.();
+  clearTimeout(timer);
+  if (moving) frame = requestAnimationFrame(tick);
+  else if (fading) timer = setTimeout(tick, 500);
 }
 
-let active = false;
-export function startLive(lists) {
-  active = true;
-  if (!bubbles.length) {
-    const pool = livePool(lists, innerWidth < 760 ? 25 : 50);
-    if (!pool.length) {
-      $('#live-status').textContent = 'No trending repos to watch yet. The first scheduled update fills this in.';
-      return;
+function touchDown(lane, land, now) {
+  land(); // updates the counts, which redraws the dots
+  lane.warm.push({ at: now, i: dotCount(lane) - 1 });
+}
+
+/** Sends a star to its repo and calls land when it gets there. */
+export function fly(name, land) {
+  const lane = lanes.get(name);
+  if (!lane) return;
+  const now = performance.now();
+  if (calm.matches) touchDown(lane, land, now);
+  else lane.flights.push({ start: now, land, y: H * (0.1 + Math.random() * 0.8) });
+  schedule(true);
+}
+
+function measure() {
+  const first = lanes.values().next().value;
+  if (!first?.canvas.clientWidth) return;
+  grid = phone.matches ? { pitch: 3.8, deep: 15, pad: 0.5 } : { pitch: 5, deep: 9, pad: 1.5 };
+  W = first.canvas.clientWidth;
+  H = first.canvas.clientHeight;
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  for (const lane of lanes.values()) {
+    for (const c of [lane.canvas, lane.dots]) {
+      c.width = Math.round(W * dpr);
+      c.height = Math.round(H * dpr);
     }
-    const box = canvas.getBoundingClientRect();
-    bubbles = pool.map((p, i) => {
-      const a = i * 2.4, d = 12 * Math.sqrt(i) + 1;
-      return { ...p, r: 13, x: box.width / 2 + Math.cos(a) * d * 2, y: box.height / 2 + Math.sin(a) * d, vx: 0, vy: 0, pulse: 0, phase: i * 1.7 };
-    });
-    $('#live-status').textContent = 'Connecting to GitHub';
   }
-  resume();
+  redraw();
 }
+
+function redraw() {
+  // A few columns stay free, so there is room for stars to land.
+  unit = dotUnit(Math.max(...[...lanes.values()].map((l) => l.count)), (Math.floor(W / grid.pitch) - 2) * grid.deep);
+  $('#legend').textContent = `Each dot is ${unit === 1 ? 'one star' : `${fmt.format(unit)} stars`}. Orange dots just arrived.`;
+  for (const lane of lanes.values()) {
+    drawDots(lane);
+    paint(lane, performance.now());
+  }
+}
+
+/** repos: the list with up-to-date counts, in rank order. */
+export function updateLive(repos) {
+  let changed = false;
+  for (const r of repos) {
+    const lane = lanes.get(r.name);
+    if (!lane || lane.count === r.gained) continue;
+    lane.count = r.gained;
+    lane.num.textContent = `+${fmt.format(r.gained)}`;
+    changed = true;
+  }
+  const total = fmt.format(repos.reduce((sum, r) => sum + r.gained, 0));
+  $('#total').textContent = total;
+  $('#total').classList.toggle('long', total.length > 6);
+  if (changed && grid) redraw();
+}
+
+export function showLive(repos) {
+  lanes = new Map();
+  $('#caption').textContent = `stars landed on ${repos.length} trending repos today`;
+  // Repo text comes from strangers, so it only ever goes in through textContent.
+  $('#lanes').replaceChildren(...repos.map((r) => {
+    const make = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+    const li = document.createElement('li'), about = make('div', 'about'), canvas = document.createElement('canvas');
+    const link = Object.assign(make('a', 'name', r.name.split('/')[1]), { href: `https://github.com/${r.name}`, target: '_blank', rel: 'noopener', title: r.name });
+    const num = make('span', 'lead');
+    canvas.setAttribute('aria-hidden', 'true');
+    about.append(link, make('span', 'brief', [r.language, brief(r)].filter(Boolean).join('. ')));
+    li.append(about, num, canvas);
+    lanes.set(r.name, { canvas, ctx: canvas.getContext('2d'), dots: document.createElement('canvas'), num, count: null, warm: [], flights: [] });
+    return li;
+  }));
+  updateLive(repos);
+  measure();
+}
+
+/** Stars still in the air are dropped; the next check counts them. */
 export function stopLive() {
-  active = false;
-  pause();
+  schedule(false);
+  for (const lane of lanes.values()) {
+    lane.flights = [];
+    if (grid && W) paint(lane, performance.now());
+  }
 }
 
-document.addEventListener('visibilitychange', () => (document.hidden ? pause() : active && resume()));
-new ResizeObserver(() => running && resize()).observe(canvas);
-
-const tip = $('#tip');
-function placeTip() {
-  tip.style.left = `${Math.max(8, Math.min(W - tip.offsetWidth - 8, hover.x - tip.offsetWidth / 2))}px`;
-  tip.style.top = `${Math.max(8, hover.y - hover.r - tip.offsetHeight - 10)}px`;
-}
-const hit = (e) => bubbles.find((b) => Math.hypot(b.x - e.offsetX, b.y - e.offsetY) <= b.r) ?? null;
-canvas.addEventListener('pointermove', (e) => {
-  hover = hit(e);
-  canvas.style.cursor = hover ? 'pointer' : '';
-  tip.hidden = !hover;
-  if (hover) tip.textContent = `${hover.name}: about ${Math.round(hover.perDay).toLocaleString('en')} stars a day`;
-});
-canvas.addEventListener('pointerleave', () => { hover = null; tip.hidden = true; });
-canvas.addEventListener('click', (e) => { const b = hit(e); if (b) open(link(b.name), '_blank', 'noopener'); });
+new ResizeObserver(() => {
+  const first = lanes.values().next().value;
+  if (first?.canvas.clientWidth && first.canvas.clientWidth !== W) measure();
+}).observe($('#lanes'));
